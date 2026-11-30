@@ -1,5 +1,7 @@
 #pragma once
 
+#include <Neoeter/Script/Script.h>
+
 #include <Neoeter/Platform/Base/Utils.h>
 
 #include <list>

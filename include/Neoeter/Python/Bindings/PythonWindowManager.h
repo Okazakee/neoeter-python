@@ -1,4 +1,6 @@
 #pragma once
+
+#include <Neoeter/Script/Script.h>
 #include <Neoeter/Platform/Base/Singleton.h>
 #include <map>
 #include <list>
