@@ -3,7 +3,6 @@
 #include <Neoeter/Platform/Base/Utils.h>
 
 #include <list>
-#include <Python.h>
 #include <Neoeter/Render/GrpTextInstance.h>
 #include <Neoeter/Render/GrpImageInstance.h>
 #include <Neoeter/Render/GrpMarkInstance.h>
@@ -50,7 +49,7 @@ namespace UI
 			};
 
 		public:
-			CWindow(PyObject* ppyObject);
+			CWindow(ScriptObject* ppyObject);
 			virtual ~CWindow();
 
 			void AddChild(CWindow* pWin);
@@ -183,7 +182,7 @@ namespace UI
 
 			uint32_t m_dwFlag;
 
-			PyObject* m_poHandler;
+			ScriptObject* m_poHandler;
 
 			CWindow* m_pParent;
 			TWindowContainer m_pChildList;
@@ -200,7 +199,7 @@ namespace UI
 	class CLayer : public CWindow
 	{
 		public:
-			CLayer(PyObject* ppyObject) : CWindow(ppyObject) {}
+			CLayer(ScriptObject* ppyObject) : CWindow(ppyObject) {}
 			virtual ~CLayer() {}
 
 			int32_t IsWindow() { return FALSE; }
@@ -209,7 +208,7 @@ namespace UI
 	class CBox : public CWindow
 	{
 		public:
-			CBox(PyObject* ppyObject);
+			CBox(ScriptObject* ppyObject);
 			virtual ~CBox();
 
 			void SetColor(uint32_t dwColor);
@@ -224,7 +223,7 @@ namespace UI
 	class CBar : public CWindow
 	{
 		public:
-			CBar(PyObject* ppyObject);
+			CBar(ScriptObject* ppyObject);
 			virtual ~CBar();
 
 			void SetColor(uint32_t dwColor);
@@ -239,7 +238,7 @@ namespace UI
 	class CLine : public CWindow
 	{
 		public:
-			CLine(PyObject* ppyObject);
+			CLine(ScriptObject* ppyObject);
 			virtual ~CLine();
 
 			void SetColor(uint32_t dwColor);
@@ -257,7 +256,7 @@ namespace UI
 			static uint32_t Type();
 
 		public:
-			CBar3D(PyObject* ppyObject);
+			CBar3D(ScriptObject* ppyObject);
 			virtual ~CBar3D();
 
 			using CWindow::SetColor;
@@ -277,7 +276,7 @@ namespace UI
 	class CTextLine : public CWindow
 	{
 		public:
-			CTextLine(PyObject* ppyObject);
+			CTextLine(ScriptObject* ppyObject);
 			virtual ~CTextLine();
 
 			void SetMax(int iMax);
@@ -314,7 +313,7 @@ namespace UI
 	class CNumberLine : public CWindow
 	{
 		public:
-			CNumberLine(PyObject* ppyObject);
+			CNumberLine(ScriptObject* ppyObject);
 			CNumberLine(CWindow* pParent);
 			virtual ~CNumberLine();
 
@@ -340,7 +339,7 @@ namespace UI
 	class CImageBox : public CWindow
 	{
 		public:
-			CImageBox(PyObject* ppyObject);
+			CImageBox(ScriptObject* ppyObject);
 			virtual ~CImageBox();
 
 			int32_t LoadImage(const char* c_szFileName);
@@ -363,7 +362,7 @@ namespace UI
 	class CMarkBox : public CWindow
 	{
 		public:
-			CMarkBox(PyObject* ppyObject);
+			CMarkBox(ScriptObject* ppyObject);
 			virtual ~CMarkBox();
 
 			void LoadImage(const char* c_szFilename);
@@ -388,7 +387,7 @@ namespace UI
 			static uint32_t Type();
 
 		public:
-			CExpandedImageBox(PyObject* ppyObject);
+			CExpandedImageBox(ScriptObject* ppyObject);
 			virtual ~CExpandedImageBox();
 
 			void SetScale(float fx, float fy);
@@ -412,7 +411,7 @@ namespace UI
 			static uint32_t Type();
 
 		public:
-			CAniImageBox(PyObject* ppyObject);
+			CAniImageBox(ScriptObject* ppyObject);
 			virtual ~CAniImageBox();
 
 			void SetDelay(int iDelay);
@@ -441,7 +440,7 @@ namespace UI
 	class CButton : public CWindow
 	{
 		public:
-			CButton(PyObject* ppyObject);
+			CButton(ScriptObject* ppyObject);
 			virtual ~CButton();
 
 			int32_t SetUpVisual(const char* c_szFileName);
@@ -493,7 +492,7 @@ namespace UI
 	class CRadioButton : public CButton
 	{
 		public:
-			CRadioButton(PyObject* ppyObject);
+			CRadioButton(ScriptObject* ppyObject);
 			virtual ~CRadioButton();
 
 		protected:
@@ -505,7 +504,7 @@ namespace UI
 	class CToggleButton : public CButton
 	{
 		public:
-			CToggleButton(PyObject* ppyObject);
+			CToggleButton(ScriptObject* ppyObject);
 			virtual ~CToggleButton();
 
 		protected:
@@ -517,7 +516,7 @@ namespace UI
 	class CDragButton : public CButton
 	{
 		public:
-			CDragButton(PyObject* ppyObject);
+			CDragButton(ScriptObject* ppyObject);
 			virtual ~CDragButton();
 
 			void SetRestrictMovementArea(int ix, int iy, int iwidth, int iheight);

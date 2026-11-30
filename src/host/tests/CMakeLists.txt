@@ -5,11 +5,13 @@ add_executable(test_python_host_api test_python_host_api.cpp)
 target_link_libraries(test_scriptlib
     PRIVATE
         neoeter_python_host
+        neoeter_python_bindings
 )
 
 target_link_libraries(test_python_scriptlib_api
     PRIVATE
         neoeter_python_host
+        neoeter_python_bindings
 )
 
 target_link_libraries(test_python_host_api

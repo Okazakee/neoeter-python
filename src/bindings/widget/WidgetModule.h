@@ -2,12 +2,12 @@
 
 #include <Neoeter/Python/Bindings/StdAfx.h>
 
-bool PyTuple_GetWindow(PyObject* poArgs, int pos, UI::CWindow** ppRetWindow);
+bool ScriptTuple_GetWindow(ScriptObject* poArgs, int pos, UI::CWindow** ppRetWindow);
 
-const PyMethodDef* WindowManagerModuleMethods(uint32_t* puCount);
-const PyMethodDef* WindowModuleMethods(uint32_t* puCount);
-const PyMethodDef* SlotWindowModuleMethods(uint32_t* puCount);
-const PyMethodDef* TextLineModuleMethods(uint32_t* puCount);
-const PyMethodDef* NumberLineModuleMethods(uint32_t* puCount);
-const PyMethodDef* ImageBoxModuleMethods(uint32_t* puCount);
-const PyMethodDef* ButtonModuleMethods(uint32_t* puCount);
+const ScriptMethodDef* WindowManagerModuleMethods(uint32_t* puCount);
+const ScriptMethodDef* WindowModuleMethods(uint32_t* puCount);
+const ScriptMethodDef* SlotWindowModuleMethods(uint32_t* puCount);
+const ScriptMethodDef* TextLineModuleMethods(uint32_t* puCount);
+const ScriptMethodDef* NumberLineModuleMethods(uint32_t* puCount);
+const ScriptMethodDef* ImageBoxModuleMethods(uint32_t* puCount);
+const ScriptMethodDef* ButtonModuleMethods(uint32_t* puCount);

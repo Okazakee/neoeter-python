@@ -5,276 +5,276 @@
 
 #include "WidgetModule.h"
 
-PyObject* wndMarkBox_SetImageFilename(PyObject* poSelf, PyObject* poArgs)
+ScriptObject* wndMarkBox_SetImageFilename(ScriptObject* poSelf, ScriptObject* poArgs)
 {
 	UI::CWindow* pWindow;
-	if (!PyTuple_GetWindow(poArgs, 0, &pWindow))
-		return Py_BuildException();
+	if (!ScriptTuple_GetWindow(poArgs, 0, &pWindow))
+		return Script_BuildException();
 	char* szFileName;
-	if (!PyTuple_GetString(poArgs, 1, &szFileName))
-		return Py_BuildException();
+	if (!ScriptTuple_GetString(poArgs, 1, &szFileName))
+		return Script_BuildException();
 
 	((UI::CMarkBox*)pWindow)->LoadImage(szFileName);
-	return Py_BuildNone();
+	return Script_BuildNone();
 }
 
-PyObject* wndMarkBox_SetImage(PyObject* poSelf, PyObject* poArgs)
+ScriptObject* wndMarkBox_SetImage(ScriptObject* poSelf, ScriptObject* poArgs)
 {
 	// 아무것도 하지 않음
-	return Py_BuildNone();
+	return Script_BuildNone();
 }
 
-PyObject* wndMarkBox_Load(PyObject* poSelf, PyObject* poArgs)
+ScriptObject* wndMarkBox_Load(ScriptObject* poSelf, ScriptObject* poArgs)
 {
 	// 아무것도 하지 않음
-	return Py_BuildNone();
+	return Script_BuildNone();
 }
 
-PyObject* wndMarkBox_SetIndex(PyObject* poSelf, PyObject* poArgs)
+ScriptObject* wndMarkBox_SetIndex(ScriptObject* poSelf, ScriptObject* poArgs)
 {
 	UI::CWindow* pWindow;
-	if (!PyTuple_GetWindow(poArgs, 0, &pWindow))
-		return Py_BuildException();
+	if (!ScriptTuple_GetWindow(poArgs, 0, &pWindow))
+		return Script_BuildException();
 
 	int nIndex;
-	if (!PyTuple_GetInteger(poArgs, 1, &nIndex))
-		return Py_BuildException();
+	if (!ScriptTuple_GetInteger(poArgs, 1, &nIndex))
+		return Script_BuildException();
 
 	((UI::CMarkBox*)pWindow)->SetIndex(nIndex);
-	return Py_BuildNone();
+	return Script_BuildNone();
 }
 
-PyObject* wndMarkBox_SetScale(PyObject* poSelf, PyObject* poArgs)
+ScriptObject* wndMarkBox_SetScale(ScriptObject* poSelf, ScriptObject* poArgs)
 {
 	UI::CWindow* pWindow;
-	if (!PyTuple_GetWindow(poArgs, 0, &pWindow))
-		return Py_BuildException();
+	if (!ScriptTuple_GetWindow(poArgs, 0, &pWindow))
+		return Script_BuildException();
 
 	float fScale;
-	if (!PyTuple_GetFloat(poArgs, 1, &fScale))
-		return Py_BuildException();
+	if (!ScriptTuple_GetFloat(poArgs, 1, &fScale))
+		return Script_BuildException();
 
 	((UI::CMarkBox*)pWindow)->SetScale(fScale);
-	return Py_BuildNone();
+	return Script_BuildNone();
 }
 
-PyObject* wndMarkBox_SetDiffuseColor(PyObject* poSelf, PyObject* poArgs)
+ScriptObject* wndMarkBox_SetDiffuseColor(ScriptObject* poSelf, ScriptObject* poArgs)
 {
 	UI::CWindow* pWindow;
-	if (!PyTuple_GetWindow(poArgs, 0, &pWindow))
-		return Py_BuildException();
+	if (!ScriptTuple_GetWindow(poArgs, 0, &pWindow))
+		return Script_BuildException();
 	float fr;
-	if (!PyTuple_GetFloat(poArgs, 1, &fr))
-		return Py_BuildException();
+	if (!ScriptTuple_GetFloat(poArgs, 1, &fr))
+		return Script_BuildException();
 	float fg;
-	if (!PyTuple_GetFloat(poArgs, 2, &fg))
-		return Py_BuildException();
+	if (!ScriptTuple_GetFloat(poArgs, 2, &fg))
+		return Script_BuildException();
 	float fb;
-	if (!PyTuple_GetFloat(poArgs, 3, &fb))
-		return Py_BuildException();
+	if (!ScriptTuple_GetFloat(poArgs, 3, &fb))
+		return Script_BuildException();
 	float fa;
-	if (!PyTuple_GetFloat(poArgs, 4, &fa))
-		return Py_BuildException();
+	if (!ScriptTuple_GetFloat(poArgs, 4, &fa))
+		return Script_BuildException();
 
 	((UI::CMarkBox*)pWindow)->SetDiffuseColor(fr, fg, fb, fa);
 
-	return Py_BuildNone();
+	return Script_BuildNone();
 }
 
-PyObject* wndImageLoadImage(PyObject* poSelf, PyObject* poArgs)
+ScriptObject* wndImageLoadImage(ScriptObject* poSelf, ScriptObject* poArgs)
 {
 	UI::CWindow* pWindow;
-	if (!PyTuple_GetWindow(poArgs, 0, &pWindow))
-		return Py_BuildException();
+	if (!ScriptTuple_GetWindow(poArgs, 0, &pWindow))
+		return Script_BuildException();
 	char* szFileName;
-	if (!PyTuple_GetString(poArgs, 1, &szFileName))
-		return Py_BuildException();
+	if (!ScriptTuple_GetString(poArgs, 1, &szFileName))
+		return Script_BuildException();
 
 	if (!((UI::CImageBox*)pWindow)->LoadImage(szFileName))
-		return Py_BuildException("Failed to load image (filename: %s)", szFileName);
+		return Script_BuildException("Failed to load image (filename: %s)", szFileName);
 
-	return Py_BuildNone();
+	return Script_BuildNone();
 }
 
-PyObject* wndImageSetDiffuseColor(PyObject* poSelf, PyObject* poArgs)
+ScriptObject* wndImageSetDiffuseColor(ScriptObject* poSelf, ScriptObject* poArgs)
 {
 	UI::CWindow* pWindow;
-	if (!PyTuple_GetWindow(poArgs, 0, &pWindow))
-		return Py_BuildException();
+	if (!ScriptTuple_GetWindow(poArgs, 0, &pWindow))
+		return Script_BuildException();
 	float fr;
-	if (!PyTuple_GetFloat(poArgs, 1, &fr))
-		return Py_BuildException();
+	if (!ScriptTuple_GetFloat(poArgs, 1, &fr))
+		return Script_BuildException();
 	float fg;
-	if (!PyTuple_GetFloat(poArgs, 2, &fg))
-		return Py_BuildException();
+	if (!ScriptTuple_GetFloat(poArgs, 2, &fg))
+		return Script_BuildException();
 	float fb;
-	if (!PyTuple_GetFloat(poArgs, 3, &fb))
-		return Py_BuildException();
+	if (!ScriptTuple_GetFloat(poArgs, 3, &fb))
+		return Script_BuildException();
 	float fa;
-	if (!PyTuple_GetFloat(poArgs, 4, &fa))
-		return Py_BuildException();
+	if (!ScriptTuple_GetFloat(poArgs, 4, &fa))
+		return Script_BuildException();
 
 	((UI::CImageBox*)pWindow)->SetDiffuseColor(fr, fg, fb, fa);
 
-	return Py_BuildNone();
+	return Script_BuildNone();
 }
 
-PyObject* wndImageGetWidth(PyObject* poSelf, PyObject* poArgs)
+ScriptObject* wndImageGetWidth(ScriptObject* poSelf, ScriptObject* poArgs)
 {
 	UI::CWindow* pWindow;
-	if (!PyTuple_GetWindow(poArgs, 0, &pWindow))
-		return Py_BuildException();
+	if (!ScriptTuple_GetWindow(poArgs, 0, &pWindow))
+		return Script_BuildException();
 
-	return Py_BuildValue("i", ((UI::CImageBox*)pWindow)->GetWidth());
+	return Script_BuildValue("i", ((UI::CImageBox*)pWindow)->GetWidth());
 }
 
-PyObject* wndImageGetHeight(PyObject* poSelf, PyObject* poArgs)
+ScriptObject* wndImageGetHeight(ScriptObject* poSelf, ScriptObject* poArgs)
 {
 	UI::CWindow* pWindow;
-	if (!PyTuple_GetWindow(poArgs, 0, &pWindow))
-		return Py_BuildException();
+	if (!ScriptTuple_GetWindow(poArgs, 0, &pWindow))
+		return Script_BuildException();
 
-	return Py_BuildValue("i", ((UI::CImageBox*)pWindow)->GetHeight());
+	return Script_BuildValue("i", ((UI::CImageBox*)pWindow)->GetHeight());
 }
 
-PyObject* wndImageSetScale(PyObject* poSelf, PyObject* poArgs)
+ScriptObject* wndImageSetScale(ScriptObject* poSelf, ScriptObject* poArgs)
 {
 	UI::CWindow* pWindow;
-	if (!PyTuple_GetWindow(poArgs, 0, &pWindow))
-		return Py_BuildException();
+	if (!ScriptTuple_GetWindow(poArgs, 0, &pWindow))
+		return Script_BuildException();
 	float fx;
-	if (!PyTuple_GetFloat(poArgs, 1, &fx))
-		return Py_BuildException();
+	if (!ScriptTuple_GetFloat(poArgs, 1, &fx))
+		return Script_BuildException();
 	float fy;
-	if (!PyTuple_GetFloat(poArgs, 2, &fy))
-		return Py_BuildException();
+	if (!ScriptTuple_GetFloat(poArgs, 2, &fy))
+		return Script_BuildException();
 
 	((UI::CExpandedImageBox*)pWindow)->SetScale(fx, fy);
 
-	return Py_BuildNone();
+	return Script_BuildNone();
 }
-PyObject* wndImageSetOrigin(PyObject* poSelf, PyObject* poArgs)
+ScriptObject* wndImageSetOrigin(ScriptObject* poSelf, ScriptObject* poArgs)
 {
 	UI::CWindow* pWindow;
-	if (!PyTuple_GetWindow(poArgs, 0, &pWindow))
-		return Py_BuildException();
+	if (!ScriptTuple_GetWindow(poArgs, 0, &pWindow))
+		return Script_BuildException();
 	float fx;
-	if (!PyTuple_GetFloat(poArgs, 1, &fx))
-		return Py_BuildException();
+	if (!ScriptTuple_GetFloat(poArgs, 1, &fx))
+		return Script_BuildException();
 	float fy;
-	if (!PyTuple_GetFloat(poArgs, 2, &fy))
-		return Py_BuildException();
+	if (!ScriptTuple_GetFloat(poArgs, 2, &fy))
+		return Script_BuildException();
 
 	((UI::CExpandedImageBox*)pWindow)->SetOrigin(fx, fy);
 
-	return Py_BuildNone();
+	return Script_BuildNone();
 }
-PyObject* wndImageSetRotation(PyObject* poSelf, PyObject* poArgs)
+ScriptObject* wndImageSetRotation(ScriptObject* poSelf, ScriptObject* poArgs)
 {
 	UI::CWindow* pWindow;
-	if (!PyTuple_GetWindow(poArgs, 0, &pWindow))
-		return Py_BuildException();
+	if (!ScriptTuple_GetWindow(poArgs, 0, &pWindow))
+		return Script_BuildException();
 	float fRotation;
-	if (!PyTuple_GetFloat(poArgs, 1, &fRotation))
-		return Py_BuildException();
+	if (!ScriptTuple_GetFloat(poArgs, 1, &fRotation))
+		return Script_BuildException();
 
 	((UI::CExpandedImageBox*)pWindow)->SetRotation(fRotation);
 
-	return Py_BuildNone();
+	return Script_BuildNone();
 }
-PyObject* wndImageSetRenderingRect(PyObject* poSelf, PyObject* poArgs)
+ScriptObject* wndImageSetRenderingRect(ScriptObject* poSelf, ScriptObject* poArgs)
 {
 	UI::CWindow* pWindow;
-	if (!PyTuple_GetWindow(poArgs, 0, &pWindow))
-		return Py_BuildException();
+	if (!ScriptTuple_GetWindow(poArgs, 0, &pWindow))
+		return Script_BuildException();
 	float fLeft;
-	if (!PyTuple_GetFloat(poArgs, 1, &fLeft))
-		return Py_BuildException();
+	if (!ScriptTuple_GetFloat(poArgs, 1, &fLeft))
+		return Script_BuildException();
 	float fTop;
-	if (!PyTuple_GetFloat(poArgs, 2, &fTop))
-		return Py_BuildException();
+	if (!ScriptTuple_GetFloat(poArgs, 2, &fTop))
+		return Script_BuildException();
 	float fRight;
-	if (!PyTuple_GetFloat(poArgs, 3, &fRight))
-		return Py_BuildException();
+	if (!ScriptTuple_GetFloat(poArgs, 3, &fRight))
+		return Script_BuildException();
 	float fBottom;
-	if (!PyTuple_GetFloat(poArgs, 4, &fBottom))
-		return Py_BuildException();
+	if (!ScriptTuple_GetFloat(poArgs, 4, &fBottom))
+		return Script_BuildException();
 
 	if (pWindow->IsType(UI::CExpandedImageBox::Type()))
 		((UI::CExpandedImageBox*)pWindow)->SetRenderingRect(fLeft, fTop, fRight, fBottom);
 	else if (pWindow->IsType(UI::CAniImageBox::Type()))
 		((UI::CAniImageBox*)pWindow)->SetRenderingRect(fLeft, fTop, fRight, fBottom);
 
-	return Py_BuildNone();
+	return Script_BuildNone();
 }
-PyObject* wndImageSetRenderingMode(PyObject* poSelf, PyObject* poArgs)
+ScriptObject* wndImageSetRenderingMode(ScriptObject* poSelf, ScriptObject* poArgs)
 {
 	UI::CWindow* pWindow;
-	if (!PyTuple_GetWindow(poArgs, 0, &pWindow))
-		return Py_BuildException();
+	if (!ScriptTuple_GetWindow(poArgs, 0, &pWindow))
+		return Script_BuildException();
 	int iMode;
-	if (!PyTuple_GetInteger(poArgs, 1, &iMode))
-		return Py_BuildException();
+	if (!ScriptTuple_GetInteger(poArgs, 1, &iMode))
+		return Script_BuildException();
 
 	if (pWindow->IsType(UI::CExpandedImageBox::Type()))
 		((UI::CExpandedImageBox*)pWindow)->SetRenderingMode(iMode);
 
-	return Py_BuildNone();
+	return Script_BuildNone();
 }
-PyObject* wndImageSetDelay(PyObject* poSelf, PyObject* poArgs)
+ScriptObject* wndImageSetDelay(ScriptObject* poSelf, ScriptObject* poArgs)
 {
 	UI::CWindow* pWindow;
-	if (!PyTuple_GetWindow(poArgs, 0, &pWindow))
-		return Py_BuildException();
+	if (!ScriptTuple_GetWindow(poArgs, 0, &pWindow))
+		return Script_BuildException();
 	float fDelay;
-	if (!PyTuple_GetFloat(poArgs, 1, &fDelay))
-		return Py_BuildException();
+	if (!ScriptTuple_GetFloat(poArgs, 1, &fDelay))
+		return Script_BuildException();
 
 	((UI::CAniImageBox*)pWindow)->SetDelay(fDelay);
 
-	return Py_BuildNone();
+	return Script_BuildNone();
 }
-PyObject* wndImageAppendImage(PyObject* poSelf, PyObject* poArgs)
+ScriptObject* wndImageAppendImage(ScriptObject* poSelf, ScriptObject* poArgs)
 {
 	UI::CWindow* pWindow;
-	if (!PyTuple_GetWindow(poArgs, 0, &pWindow))
-		return Py_BuildException();
+	if (!ScriptTuple_GetWindow(poArgs, 0, &pWindow))
+		return Script_BuildException();
 	char* szFileName;
-	if (!PyTuple_GetString(poArgs, 1, &szFileName))
-		return Py_BuildException();
+	if (!ScriptTuple_GetString(poArgs, 1, &szFileName))
+		return Script_BuildException();
 
 	((UI::CAniImageBox*)pWindow)->AppendImage(szFileName);
 
-	return Py_BuildNone();
+	return Script_BuildNone();
 }
 
-static PyMethodDef s_methods[] =
+static ScriptMethodDef s_methods[] =
 	{
 		// ImageBox
-		{"MarkBox_SetImage", wndMarkBox_SetImage, METH_VARARGS, NULL},
-		{"MarkBox_SetImageFilename", wndMarkBox_SetImageFilename, METH_VARARGS, NULL},
-		{"MarkBox_Load", wndMarkBox_Load, METH_VARARGS, NULL},
-		{"MarkBox_SetIndex", wndMarkBox_SetIndex, METH_VARARGS, NULL},
-		{"MarkBox_SetScale", wndMarkBox_SetScale, METH_VARARGS, NULL},
-		{"MarkBox_SetDiffuseColor", wndMarkBox_SetDiffuseColor, METH_VARARGS, NULL},
-		{"LoadImage", wndImageLoadImage, METH_VARARGS, NULL},
-		{"SetDiffuseColor", wndImageSetDiffuseColor, METH_VARARGS, NULL},
-		{"GetWidth", wndImageGetWidth, METH_VARARGS, NULL},
-		{"GetHeight", wndImageGetHeight, METH_VARARGS, NULL},
+		{"MarkBox_SetImage", wndMarkBox_SetImage, SCRIPT_VARARGS, NULL},
+		{"MarkBox_SetImageFilename", wndMarkBox_SetImageFilename, SCRIPT_VARARGS, NULL},
+		{"MarkBox_Load", wndMarkBox_Load, SCRIPT_VARARGS, NULL},
+		{"MarkBox_SetIndex", wndMarkBox_SetIndex, SCRIPT_VARARGS, NULL},
+		{"MarkBox_SetScale", wndMarkBox_SetScale, SCRIPT_VARARGS, NULL},
+		{"MarkBox_SetDiffuseColor", wndMarkBox_SetDiffuseColor, SCRIPT_VARARGS, NULL},
+		{"LoadImage", wndImageLoadImage, SCRIPT_VARARGS, NULL},
+		{"SetDiffuseColor", wndImageSetDiffuseColor, SCRIPT_VARARGS, NULL},
+		{"GetWidth", wndImageGetWidth, SCRIPT_VARARGS, NULL},
+		{"GetHeight", wndImageGetHeight, SCRIPT_VARARGS, NULL},
 		// ExpandedImageBox
-		{"SetScale", wndImageSetScale, METH_VARARGS, NULL},
-		{"SetOrigin", wndImageSetOrigin, METH_VARARGS, NULL},
-		{"SetRotation", wndImageSetRotation, METH_VARARGS, NULL},
-		{"SetRenderingRect", wndImageSetRenderingRect, METH_VARARGS, NULL},
-		{"SetRenderingMode", wndImageSetRenderingMode, METH_VARARGS, NULL},
+		{"SetScale", wndImageSetScale, SCRIPT_VARARGS, NULL},
+		{"SetOrigin", wndImageSetOrigin, SCRIPT_VARARGS, NULL},
+		{"SetRotation", wndImageSetRotation, SCRIPT_VARARGS, NULL},
+		{"SetRenderingRect", wndImageSetRenderingRect, SCRIPT_VARARGS, NULL},
+		{"SetRenderingMode", wndImageSetRenderingMode, SCRIPT_VARARGS, NULL},
 		// AniImageBox
-		{"SetDelay", wndImageSetDelay, METH_VARARGS, NULL},
-		{"AppendImage", wndImageAppendImage, METH_VARARGS, NULL},
+		{"SetDelay", wndImageSetDelay, SCRIPT_VARARGS, NULL},
+		{"AppendImage", wndImageAppendImage, SCRIPT_VARARGS, NULL},
 
 		{NULL, NULL, 0, NULL},
 };
 
-const PyMethodDef* ImageBoxModuleMethods(uint32_t* puCount)
+const ScriptMethodDef* ImageBoxModuleMethods(uint32_t* puCount)
 {
 	*puCount = sizeof(s_methods) / sizeof(s_methods[0]) - 1;
 	return s_methods;

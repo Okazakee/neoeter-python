@@ -6,126 +6,126 @@
 #include "WidgetModule.h"
 
 // Text
-PyObject* wndTextSetMax(PyObject* poSelf, PyObject* poArgs)
+ScriptObject* wndTextSetMax(ScriptObject* poSelf, ScriptObject* poArgs)
 {
 	UI::CWindow* pWindow;
-	if (!PyTuple_GetWindow(poArgs, 0, &pWindow))
-		return Py_BuildException();
+	if (!ScriptTuple_GetWindow(poArgs, 0, &pWindow))
+		return Script_BuildException();
 	int iMax;
-	if (!PyTuple_GetInteger(poArgs, 1, &iMax))
-		return Py_BuildException();
+	if (!ScriptTuple_GetInteger(poArgs, 1, &iMax))
+		return Script_BuildException();
 
 	((UI::CTextLine*)pWindow)->SetMax(iMax);
-	return Py_BuildNone();
+	return Script_BuildNone();
 }
-PyObject* wndTextSetHorizontalAlign(PyObject* poSelf, PyObject* poArgs)
+ScriptObject* wndTextSetHorizontalAlign(ScriptObject* poSelf, ScriptObject* poArgs)
 {
 	UI::CWindow* pWindow;
-	if (!PyTuple_GetWindow(poArgs, 0, &pWindow))
-		return Py_BuildException();
+	if (!ScriptTuple_GetWindow(poArgs, 0, &pWindow))
+		return Script_BuildException();
 	int iType;
-	if (!PyTuple_GetInteger(poArgs, 1, &iType))
-		return Py_BuildException();
+	if (!ScriptTuple_GetInteger(poArgs, 1, &iType))
+		return Script_BuildException();
 
 	((UI::CTextLine*)pWindow)->SetHorizontalAlign(iType);
-	return Py_BuildNone();
+	return Script_BuildNone();
 }
-PyObject* wndTextSetVerticalAlign(PyObject* poSelf, PyObject* poArgs)
+ScriptObject* wndTextSetVerticalAlign(ScriptObject* poSelf, ScriptObject* poArgs)
 {
 	UI::CWindow* pWindow;
-	if (!PyTuple_GetWindow(poArgs, 0, &pWindow))
-		return Py_BuildException();
+	if (!ScriptTuple_GetWindow(poArgs, 0, &pWindow))
+		return Script_BuildException();
 	int iType;
-	if (!PyTuple_GetInteger(poArgs, 1, &iType))
-		return Py_BuildException();
+	if (!ScriptTuple_GetInteger(poArgs, 1, &iType))
+		return Script_BuildException();
 
 	((UI::CTextLine*)pWindow)->SetVerticalAlign(iType);
-	return Py_BuildNone();
+	return Script_BuildNone();
 }
-PyObject* wndTextSetSecret(PyObject* poSelf, PyObject* poArgs)
+ScriptObject* wndTextSetSecret(ScriptObject* poSelf, ScriptObject* poArgs)
 {
 	UI::CWindow* pWindow;
-	if (!PyTuple_GetWindow(poArgs, 0, &pWindow))
-		return Py_BuildException();
+	if (!ScriptTuple_GetWindow(poArgs, 0, &pWindow))
+		return Script_BuildException();
 	int iFlag;
-	if (!PyTuple_GetInteger(poArgs, 1, &iFlag))
-		return Py_BuildException();
+	if (!ScriptTuple_GetInteger(poArgs, 1, &iFlag))
+		return Script_BuildException();
 
 	((UI::CTextLine*)pWindow)->SetSecret(iFlag);
-	return Py_BuildNone();
+	return Script_BuildNone();
 }
-PyObject* wndTextSetOutline(PyObject* poSelf, PyObject* poArgs)
+ScriptObject* wndTextSetOutline(ScriptObject* poSelf, ScriptObject* poArgs)
 {
 	UI::CWindow* pWindow;
-	if (!PyTuple_GetWindow(poArgs, 0, &pWindow))
-		return Py_BuildException();
+	if (!ScriptTuple_GetWindow(poArgs, 0, &pWindow))
+		return Script_BuildException();
 	int iFlag;
-	if (!PyTuple_GetInteger(poArgs, 1, &iFlag))
-		return Py_BuildException();
+	if (!ScriptTuple_GetInteger(poArgs, 1, &iFlag))
+		return Script_BuildException();
 
 	((UI::CTextLine*)pWindow)->SetOutline(iFlag);
-	return Py_BuildNone();
+	return Script_BuildNone();
 }
-PyObject* wndTextSetFeather(PyObject* poSelf, PyObject* poArgs)
+ScriptObject* wndTextSetFeather(ScriptObject* poSelf, ScriptObject* poArgs)
 {
 	UI::CWindow* pWindow;
-	if (!PyTuple_GetWindow(poArgs, 0, &pWindow))
-		return Py_BuildException();
+	if (!ScriptTuple_GetWindow(poArgs, 0, &pWindow))
+		return Script_BuildException();
 	int iFlag;
-	if (!PyTuple_GetInteger(poArgs, 1, &iFlag))
-		return Py_BuildException();
+	if (!ScriptTuple_GetInteger(poArgs, 1, &iFlag))
+		return Script_BuildException();
 
 	((UI::CTextLine*)pWindow)->SetFeather(iFlag);
-	return Py_BuildNone();
+	return Script_BuildNone();
 }
-PyObject* wndTextSetMultiLine(PyObject* poSelf, PyObject* poArgs)
+ScriptObject* wndTextSetMultiLine(ScriptObject* poSelf, ScriptObject* poArgs)
 {
 	UI::CWindow* pWindow;
-	if (!PyTuple_GetWindow(poArgs, 0, &pWindow))
-		return Py_BuildException();
+	if (!ScriptTuple_GetWindow(poArgs, 0, &pWindow))
+		return Script_BuildException();
 	int iFlag;
-	if (!PyTuple_GetInteger(poArgs, 1, &iFlag))
-		return Py_BuildException();
+	if (!ScriptTuple_GetInteger(poArgs, 1, &iFlag))
+		return Script_BuildException();
 
 	((UI::CTextLine*)pWindow)->SetMultiLine(iFlag);
-	return Py_BuildNone();
+	return Script_BuildNone();
 }
-PyObject* wndTextSetFontName(PyObject* poSelf, PyObject* poArgs)
+ScriptObject* wndTextSetFontName(ScriptObject* poSelf, ScriptObject* poArgs)
 {
 	UI::CWindow* pWindow;
-	if (!PyTuple_GetWindow(poArgs, 0, &pWindow))
-		return Py_BuildException();
+	if (!ScriptTuple_GetWindow(poArgs, 0, &pWindow))
+		return Script_BuildException();
 	char* szFontName;
-	if (!PyTuple_GetString(poArgs, 1, &szFontName))
-		return Py_BuildException();
+	if (!ScriptTuple_GetString(poArgs, 1, &szFontName))
+		return Script_BuildException();
 
 	((UI::CTextLine*)pWindow)->SetFontName(szFontName);
-	return Py_BuildNone();
+	return Script_BuildNone();
 }
-PyObject* wndTextSetFontColor(PyObject* poSelf, PyObject* poArgs)
+ScriptObject* wndTextSetFontColor(ScriptObject* poSelf, ScriptObject* poArgs)
 {
 	UI::CWindow* pWindow;
-	if (!PyTuple_GetWindow(poArgs, 0, &pWindow))
-		return Py_BuildException();
+	if (!ScriptTuple_GetWindow(poArgs, 0, &pWindow))
+		return Script_BuildException();
 
-	if (2 == PyTuple_Size(poArgs))
+	if (2 == ScriptTuple_Size(poArgs))
 	{
 		int iColor;
-		if (!PyTuple_GetInteger(poArgs, 1, &iColor))
-			return Py_BuildException();
+		if (!ScriptTuple_GetInteger(poArgs, 1, &iColor))
+			return Script_BuildException();
 		((UI::CTextLine*)pWindow)->SetFontColor(iColor);
 	}
-	else if (4 == PyTuple_Size(poArgs))
+	else if (4 == ScriptTuple_Size(poArgs))
 	{
 		float fr;
-		if (!PyTuple_GetFloat(poArgs, 1, &fr))
-			return Py_BuildException();
+		if (!ScriptTuple_GetFloat(poArgs, 1, &fr))
+			return Script_BuildException();
 		float fg;
-		if (!PyTuple_GetFloat(poArgs, 2, &fg))
-			return Py_BuildException();
+		if (!ScriptTuple_GetFloat(poArgs, 2, &fg))
+			return Script_BuildException();
 		float fb;
-		if (!PyTuple_GetFloat(poArgs, 3, &fb))
-			return Py_BuildException();
+		if (!ScriptTuple_GetFloat(poArgs, 3, &fb))
+			return Script_BuildException();
 		float fa = 1.0f;
 
 		uint8_t argb[4] =
@@ -138,49 +138,49 @@ PyObject* wndTextSetFontColor(PyObject* poSelf, PyObject* poArgs)
 	}
 	else
 	{
-		return Py_BuildException();
+		return Script_BuildException();
 	}
 
-	return Py_BuildNone();
+	return Script_BuildNone();
 }
-PyObject* wndTextSetLimitWidth(PyObject* poSelf, PyObject* poArgs)
+ScriptObject* wndTextSetLimitWidth(ScriptObject* poSelf, ScriptObject* poArgs)
 {
 	UI::CWindow* pWindow;
-	if (!PyTuple_GetWindow(poArgs, 0, &pWindow))
-		return Py_BuildException();
+	if (!ScriptTuple_GetWindow(poArgs, 0, &pWindow))
+		return Script_BuildException();
 	float fWidth;
-	if (!PyTuple_GetFloat(poArgs, 1, &fWidth))
-		return Py_BuildException();
+	if (!ScriptTuple_GetFloat(poArgs, 1, &fWidth))
+		return Script_BuildException();
 
 	((UI::CTextLine*)pWindow)->SetLimitWidth(fWidth);
-	return Py_BuildNone();
+	return Script_BuildNone();
 }
-PyObject* wndTextSetText(PyObject* poSelf, PyObject* poArgs)
+ScriptObject* wndTextSetText(ScriptObject* poSelf, ScriptObject* poArgs)
 {
 	UI::CWindow* pWindow;
-	if (!PyTuple_GetWindow(poArgs, 0, &pWindow))
-		return Py_BuildException();
+	if (!ScriptTuple_GetWindow(poArgs, 0, &pWindow))
+		return Script_BuildException();
 	char* szText;
-	if (!PyTuple_GetString(poArgs, 1, &szText))
-		return Py_BuildException();
+	if (!ScriptTuple_GetString(poArgs, 1, &szText))
+		return Script_BuildException();
 
 	((UI::CTextLine*)pWindow)->SetText(szText);
-	return Py_BuildNone();
+	return Script_BuildNone();
 }
-PyObject* wndTextGetText(PyObject* poSelf, PyObject* poArgs)
+ScriptObject* wndTextGetText(ScriptObject* poSelf, ScriptObject* poArgs)
 {
 	UI::CWindow* pWindow;
-	if (!PyTuple_GetWindow(poArgs, 0, &pWindow))
-		return Py_BuildException();
+	if (!ScriptTuple_GetWindow(poArgs, 0, &pWindow))
+		return Script_BuildException();
 
-	return Py_BuildValue("s", ((UI::CTextLine*)pWindow)->GetText());
+	return Script_BuildValue("s", ((UI::CTextLine*)pWindow)->GetText());
 }
 
-PyObject* wndTextGetTextSize(PyObject* poSelf, PyObject* poArgs)
+ScriptObject* wndTextGetTextSize(ScriptObject* poSelf, ScriptObject* poArgs)
 {
 	UI::CWindow* pWindow;
-	if (!PyTuple_GetWindow(poArgs, 0, &pWindow))
-		return Py_BuildException();
+	if (!ScriptTuple_GetWindow(poArgs, 0, &pWindow))
+		return Script_BuildException();
 
 	int nWidth;
 	int nHeight;
@@ -188,60 +188,60 @@ PyObject* wndTextGetTextSize(PyObject* poSelf, PyObject* poArgs)
 	UI::CTextLine* pkTextLine = (UI::CTextLine*)pWindow;
 	pkTextLine->GetTextSize(&nWidth, &nHeight);
 
-	return Py_BuildValue("(ii)", nWidth, nHeight);
+	return Script_BuildValue("(ii)", nWidth, nHeight);
 }
 
-PyObject* wndTextShowCursor(PyObject* poSelf, PyObject* poArgs)
+ScriptObject* wndTextShowCursor(ScriptObject* poSelf, ScriptObject* poArgs)
 {
 	UI::CWindow* pWindow;
-	if (!PyTuple_GetWindow(poArgs, 0, &pWindow))
-		return Py_BuildException();
+	if (!ScriptTuple_GetWindow(poArgs, 0, &pWindow))
+		return Script_BuildException();
 
 	((UI::CTextLine*)pWindow)->ShowCursor();
-	return Py_BuildNone();
+	return Script_BuildNone();
 }
-PyObject* wndTextHideCursor(PyObject* poSelf, PyObject* poArgs)
+ScriptObject* wndTextHideCursor(ScriptObject* poSelf, ScriptObject* poArgs)
 {
 	UI::CWindow* pWindow;
-	if (!PyTuple_GetWindow(poArgs, 0, &pWindow))
-		return Py_BuildException();
+	if (!ScriptTuple_GetWindow(poArgs, 0, &pWindow))
+		return Script_BuildException();
 
 	((UI::CTextLine*)pWindow)->HideCursor();
-	return Py_BuildNone();
+	return Script_BuildNone();
 }
-PyObject* wndTextGetCursorPosition(PyObject* poSelf, PyObject* poArgs)
+ScriptObject* wndTextGetCursorPosition(ScriptObject* poSelf, ScriptObject* poArgs)
 {
 	UI::CWindow* pWindow;
-	if (!PyTuple_GetWindow(poArgs, 0, &pWindow))
-		return Py_BuildException();
+	if (!ScriptTuple_GetWindow(poArgs, 0, &pWindow))
+		return Script_BuildException();
 
-	return Py_BuildValue("i", ((UI::CTextLine*)pWindow)->GetCursorPosition());
+	return Script_BuildValue("i", ((UI::CTextLine*)pWindow)->GetCursorPosition());
 }
 
-static PyMethodDef s_methods[] =
+static ScriptMethodDef s_methods[] =
 	{
 		// TextLine
-		{"SetMax", wndTextSetMax, METH_VARARGS, NULL},
-		{"SetHorizontalAlign", wndTextSetHorizontalAlign, METH_VARARGS, NULL},
-		{"SetVerticalAlign", wndTextSetVerticalAlign, METH_VARARGS, NULL},
-		{"SetSecret", wndTextSetSecret, METH_VARARGS, NULL},
-		{"SetOutline", wndTextSetOutline, METH_VARARGS, NULL},
-		{"SetFeather", wndTextSetFeather, METH_VARARGS, NULL},
-		{"SetMultiLine", wndTextSetMultiLine, METH_VARARGS, NULL},
-		{"SetText", wndTextSetText, METH_VARARGS, NULL},
-		{"SetFontName", wndTextSetFontName, METH_VARARGS, NULL},
-		{"SetFontColor", wndTextSetFontColor, METH_VARARGS, NULL},
-		{"SetLimitWidth", wndTextSetLimitWidth, METH_VARARGS, NULL},
-		{"GetText", wndTextGetText, METH_VARARGS, NULL},
-		{"GetTextSize", wndTextGetTextSize, METH_VARARGS, NULL},
-		{"ShowCursor", wndTextShowCursor, METH_VARARGS, NULL},
-		{"HideCursor", wndTextHideCursor, METH_VARARGS, NULL},
-		{"GetCursorPosition", wndTextGetCursorPosition, METH_VARARGS, NULL},
+		{"SetMax", wndTextSetMax, SCRIPT_VARARGS, NULL},
+		{"SetHorizontalAlign", wndTextSetHorizontalAlign, SCRIPT_VARARGS, NULL},
+		{"SetVerticalAlign", wndTextSetVerticalAlign, SCRIPT_VARARGS, NULL},
+		{"SetSecret", wndTextSetSecret, SCRIPT_VARARGS, NULL},
+		{"SetOutline", wndTextSetOutline, SCRIPT_VARARGS, NULL},
+		{"SetFeather", wndTextSetFeather, SCRIPT_VARARGS, NULL},
+		{"SetMultiLine", wndTextSetMultiLine, SCRIPT_VARARGS, NULL},
+		{"SetText", wndTextSetText, SCRIPT_VARARGS, NULL},
+		{"SetFontName", wndTextSetFontName, SCRIPT_VARARGS, NULL},
+		{"SetFontColor", wndTextSetFontColor, SCRIPT_VARARGS, NULL},
+		{"SetLimitWidth", wndTextSetLimitWidth, SCRIPT_VARARGS, NULL},
+		{"GetText", wndTextGetText, SCRIPT_VARARGS, NULL},
+		{"GetTextSize", wndTextGetTextSize, SCRIPT_VARARGS, NULL},
+		{"ShowCursor", wndTextShowCursor, SCRIPT_VARARGS, NULL},
+		{"HideCursor", wndTextHideCursor, SCRIPT_VARARGS, NULL},
+		{"GetCursorPosition", wndTextGetCursorPosition, SCRIPT_VARARGS, NULL},
 
 		{NULL, NULL, 0, NULL},
 };
 
-const PyMethodDef* TextLineModuleMethods(uint32_t* puCount)
+const ScriptMethodDef* TextLineModuleMethods(uint32_t* puCount)
 {
 	*puCount = sizeof(s_methods) / sizeof(s_methods[0]) - 1;
 	return s_methods;

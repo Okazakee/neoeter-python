@@ -391,7 +391,7 @@ int32_t CGridSlotWindow::OnIsType(uint32_t dwType)
 	return CSlotWindow::OnIsType(dwType);
 }
 
-CGridSlotWindow::CGridSlotWindow(PyObject* ppyObject) : CSlotWindow(ppyObject)
+CGridSlotWindow::CGridSlotWindow(ScriptObject* ppyObject) : CSlotWindow(ppyObject)
 {
 }
 

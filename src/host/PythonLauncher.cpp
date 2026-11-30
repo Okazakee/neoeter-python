@@ -361,8 +361,8 @@ CPythonLauncher::~CPythonLauncher()
 
 void CPythonLauncher::Clear()
 {
-	if (Py_IsInitialized())
-		Py_Finalize();
+	CPythonScriptBackend::Instance().Uninstall();
+	Py_Finalize();
 }
 
 std::string g_stTraceBuffer[512];
@@ -555,6 +555,9 @@ bool CPythonLauncher::Create(const char* c_szProgramName)
 
 	init_embedded_time();
 	init_embedded_math();
+
+	// Expose the runtime-neutral native modules (registered now or later).
+	CPythonScriptBackend::Instance().Install();
 
 	if (!RunLine("import __main__"))
 		return false;
