@@ -16,6 +16,8 @@ namespace UI
 			void Destroy();
 
 			void ArrangeGridSlot(uint32_t dwStartIndex, uint32_t dwxCount, uint32_t dwyCount, int ixSlotSize, int iySlotSize, int ixTemporarySize, int iyTemporarySize);
+			uint32_t GetGridXCount() const { return m_dwxCount; }
+			uint32_t GetGridYCount() const { return m_dwyCount; }
 
 		protected:
 			void __Initialize();

@@ -90,6 +90,14 @@ namespace UI
 			bool HasChild() { return m_pChildList.empty() ? false : true; }
 			int GetChildCount() { return m_pChildList.size(); }
 
+			// Read-only accessors for the UI regression harness: tests snapshot the
+			// widget tree without going through the scripting layer.
+			uint32_t GetFlag() const { return m_dwFlag; }
+			int GetHorizontalAlign() const { return (int)m_HorizontalAlign; }
+			int GetVerticalAlign() const { return (int)m_VerticalAlign; }
+			CWindow* GetParentWindow() const { return m_pParent; }
+			const TWindowContainer& GetChildren() const { return m_pChildList; }
+
 			CWindow* GetRoot();
 			CWindow* GetParent();
 			bool IsChild(CWindow* pWin);
@@ -322,6 +330,7 @@ namespace UI
 			void SetPath(const char* c_szPath);
 			void SetHorizontalAlign(int iType);
 			void SetNumber(const char* c_szNumber);
+			const char* GetNumber() const { return m_strNumber.c_str(); }
 
 		protected:
 			void ClearNumber();

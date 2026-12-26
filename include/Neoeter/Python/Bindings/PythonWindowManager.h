@@ -43,6 +43,10 @@ namespace UI
 			bool IsFocus() { return (m_pActiveWindow || m_pLockWindow); }
 			bool IsFocusWindow(CWindow* pWindow) { return pWindow == m_pActiveWindow; }
 
+			// Read-only access for the UI regression harness.
+			const TWindowContainer& GetLayerWindowList() const { return m_LayerWindowList; }
+			CWindow* GetRootWindow() const { return m_pRootWindow; }
+
 			void SetParent(CWindow* pWindow, CWindow* pParentWindow);
 			void SetPickAlways(CWindow* pWindow);
 
