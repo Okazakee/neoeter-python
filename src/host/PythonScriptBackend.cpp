@@ -3,6 +3,8 @@
 #include <Neoeter/Python/Host/PythonLauncher.h>
 
 #include <climits>
+#include <cstring>
+#include <string>
 
 namespace
 {
@@ -28,6 +30,70 @@ namespace
 			default:
 				return PyExc_RuntimeError;
 		}
+	}
+
+	std::string ObjectToString(PyObject* value)
+	{
+		if (!value)
+			return "<none>";
+
+		PyObject* text = PyObject_Str(value);
+		if (!text)
+		{
+			PyErr_Clear();
+			return "<unprintable>";
+		}
+
+		const std::string result = PyString_Check(text) ? PyString_AS_STRING(text) : "<python object>";
+		Py_DECREF(text);
+		return result;
+	}
+
+	// One actionable line for a script callback that raised: receiver type,
+	// method, exception and the deepest Python frame. The full traceback still
+	// follows through PyErr_Print (stderr, which the engine redirects to
+	// syserr.txt), so a callback that a caller only logs stays diagnosable.
+	// Leaves the exception pending for that PyErr_Print.
+	void LogScriptException(PyObject* self, const char* name)
+	{
+		PyObject* type = nullptr;
+		PyObject* value = nullptr;
+		PyObject* traceback = nullptr;
+		PyErr_Fetch(&type, &value, &traceback);
+		PyErr_NormalizeException(&type, &value, &traceback);
+
+		const char* kind = "<unknown>";
+		if (type && PyType_Check(type))
+		{
+			kind = reinterpret_cast<PyTypeObject*>(type)->tp_name;
+			// Python 2 exception classes carry their module: show "TypeError".
+			const char* dot = std::strrchr(kind, '.');
+			if (dot)
+				kind = dot + 1;
+		}
+		const std::string message = ObjectToString(value);
+
+		const char* file = "<unknown>";
+		const char* function = "<unknown>";
+		int line = 0;
+		PyTracebackObject* tb = traceback && PyTraceBack_Check(traceback)
+			? reinterpret_cast<PyTracebackObject*>(traceback) : nullptr;
+		for (; tb && tb->tb_next; tb = tb->tb_next)
+			;
+		if (tb && tb->tb_frame && tb->tb_frame->f_code)
+		{
+			PyCodeObject* code = tb->tb_frame->f_code;
+			if (code->co_filename && PyString_Check(code->co_filename))
+				file = PyString_AS_STRING(code->co_filename);
+			if (code->co_name && PyString_Check(code->co_name))
+				function = PyString_AS_STRING(code->co_name);
+			line = tb->tb_lineno;
+		}
+
+		TraceError("script call %s.%s raised %s: %s (%s:%d in %s)",
+			Py_TYPE(self)->tp_name, name, kind, message.c_str(), file, line, function);
+
+		PyErr_Restore(type, value, traceback);
 	}
 
 	PyMethodDef s_weakrefCallbackDef = {
@@ -440,6 +506,8 @@ ScriptCallStatus CPythonScriptBackend::CallMethod(ScriptObject* object, const ch
 	{
 		if (g_pkExceptionSender)
 			g_pkExceptionSender->Clear();
+
+		LogScriptException(self, name);
 
 		PyErr_Print();
 
