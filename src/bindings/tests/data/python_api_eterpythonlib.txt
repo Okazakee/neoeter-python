@@ -201,11 +201,6 @@ module	wndMgr
   RegisterSlotWindow	callable
   RegisterTextLine	callable
   RegisterToggleButton	callable
-  RunKeyDown	callable
-  RunKeyUp	callable
-  RunMouseLeftButtonDown	callable
-  RunMouseLeftButtonUp	callable
-  RunMouseMove	callable
   SLOT_STYLE_NONE	int	0
   SLOT_STYLE_PICK_UP	int	1
   SLOT_STYLE_SELECT	int	2
