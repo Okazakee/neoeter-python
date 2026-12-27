@@ -145,6 +145,95 @@ ScriptObject* grpSetThingScale(ScriptObject* poSelf, ScriptObject* poArgs)
 	return Script_BuildNone();
 }
 
+ScriptObject* grpThingRegisterMotion(ScriptObject* poSelf, ScriptObject* poArgs)
+{
+	if (ScriptTuple_Size(poArgs) != 3)
+		return Script_BuildException("grpThing.RegisterMotion expects 3 arguments (thing, key, filename)");
+
+	CGraphicThingInstance* pThingInstance;
+	if (!ScriptTuple_GetThingInstance(poArgs, 0, &pThingInstance))
+		return Script_BuildException();
+
+	int iMotionKey;
+	if (!ScriptTuple_GetInteger(poArgs, 1, &iMotionKey))
+		return Script_BuildException();
+
+	char* szFileName;
+	if (!ScriptTuple_GetString(poArgs, 2, &szFileName))
+		return Script_BuildException();
+
+	if (strlen(szFileName) <= 0)
+		return Script_BuildException("grpThing.RegisterMotion: empty filename");
+
+	CResource* pResource = CResourceManager::Instance().GetResourcePointer(szFileName);
+
+	if (!pResource->IsType(CGraphicThing::Type()))
+		return Script_BuildException("Resource is not a thing (filename: %s)", szFileName);
+
+	pThingInstance->RegisterMotionThing(static_cast<uint32_t>(iMotionKey), static_cast<CGraphicThing*>(pResource));
+	return Script_BuildNone();
+}
+
+ScriptObject* grpThingSetMotion(ScriptObject* poSelf, ScriptObject* poArgs)
+{
+	if (ScriptTuple_Size(poArgs) != 5)
+		return Script_BuildException("grpThing.SetMotion expects 5 arguments (thing, key, blendTime, loopCount, speedRatio)");
+
+	CGraphicThingInstance* pThingInstance;
+	if (!ScriptTuple_GetThingInstance(poArgs, 0, &pThingInstance))
+		return Script_BuildException();
+
+	int iMotionKey;
+	if (!ScriptTuple_GetInteger(poArgs, 1, &iMotionKey))
+		return Script_BuildException();
+
+	float fBlendTime;
+	if (!ScriptTuple_GetFloat(poArgs, 2, &fBlendTime))
+		return Script_BuildException();
+
+	int iLoopCount;
+	if (!ScriptTuple_GetInteger(poArgs, 3, &iLoopCount))
+		return Script_BuildException();
+
+	float fSpeedRatio;
+	if (!ScriptTuple_GetFloat(poArgs, 4, &fSpeedRatio))
+		return Script_BuildException();
+
+	if (!pThingInstance->SetMotion(static_cast<uint32_t>(iMotionKey), fBlendTime, iLoopCount, fSpeedRatio))
+		return Script_BuildException("grpThing.SetMotion: motion key %d is not registered", iMotionKey);
+
+	return Script_BuildNone();
+}
+
+ScriptObject* grpThingSetLocalTime(ScriptObject* poSelf, ScriptObject* poArgs)
+{
+	if (ScriptTuple_Size(poArgs) != 2)
+		return Script_BuildException("grpThing.SetLocalTime expects 2 arguments (thing, time)");
+
+	CGraphicThingInstance* pThingInstance;
+	if (!ScriptTuple_GetThingInstance(poArgs, 0, &pThingInstance))
+		return Script_BuildException();
+
+	float fLocalTime;
+	if (!ScriptTuple_GetFloat(poArgs, 1, &fLocalTime))
+		return Script_BuildException();
+
+	pThingInstance->__SetLocalTime(fLocalTime);
+	return Script_BuildNone();
+}
+
+ScriptObject* grpThingGetLocalTime(ScriptObject* poSelf, ScriptObject* poArgs)
+{
+	if (ScriptTuple_Size(poArgs) != 1)
+		return Script_BuildException("grpThing.GetLocalTime expects 1 argument (thing)");
+
+	CGraphicThingInstance* pThingInstance;
+	if (!ScriptTuple_GetThingInstance(poArgs, 0, &pThingInstance))
+		return Script_BuildException();
+
+	return Script_BuildValue("f", pThingInstance->GetLocalTime());
+}
+
 void initgrpThing()
 {
 	static ScriptMethodDef s_methods[] =
@@ -157,6 +246,10 @@ void initgrpThing()
 			{"SetFileName", grpThingSetFileName, SCRIPT_VARARGS, NULL},
 			{"SetRotation", grpSetThingRotation, SCRIPT_VARARGS, NULL},
 			{"SetScale", grpSetThingScale, SCRIPT_VARARGS, NULL},
+			{"RegisterMotion", grpThingRegisterMotion, SCRIPT_VARARGS, NULL},
+			{"SetMotion", grpThingSetMotion, SCRIPT_VARARGS, NULL},
+			{"SetLocalTime", grpThingSetLocalTime, SCRIPT_VARARGS, NULL},
+			{"GetLocalTime", grpThingGetLocalTime, SCRIPT_VARARGS, NULL},
 			{NULL, NULL, 0, NULL},
 		};
 
