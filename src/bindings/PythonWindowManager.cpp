@@ -1223,6 +1223,26 @@ namespace UI
 		m_pRootWindow->RunKeyUpEvent(vkey);
 	}
 
+	void CWindowManager::RunFocusLost()
+	{
+		// E07 D1: OS focus loss. SDL synthesises no mouse button-up, so a
+		// script-held drag would stay stuck; deliver the notification down the
+		// same window-callback dispatch as the key events (OnFocusLost).
+		if (m_pLockWindow)
+		{
+			m_pLockWindow->OnFocusLost();
+			return;
+		}
+
+		if (m_pActiveWindow)
+		{
+			if (m_pActiveWindow->OnFocusLost())
+				return;
+		}
+
+		m_pRootWindow->RunFocusLostEvent();
+	}
+
 	void CWindowManager::RunPressEscapeKey()
 	{
 		if (m_pLockWindow)

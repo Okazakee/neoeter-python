@@ -1,6 +1,7 @@
 #include <Neoeter/Python/Host/StdAfx.h>
 #include <Neoeter/Python/Bindings/StdAfx.h>
 #include <Neoeter/Python/Bindings/TestroomMode.h>
+#include <Neoeter/Python/Bindings/PythonWindowManager.h>
 #include <Neoeter/Python/Host/PythonLauncher.h>
 
 #include <support/PythonApiSnapshot.h>
@@ -24,6 +25,9 @@ int main(int argc, char** argv)
 					"unknown option (only --testroom is accepted)");
 
 	TEST_SECTION("EterPythonLib embedded interpreter");
+	// The window manager singleton backs wndMgr.Register/RunFocusLost in the
+	// dispatch test below (same setup as test_eterpythonlib's main).
+	UI::CWindowManager windowManager;
 	CPythonLauncher launcher;
 	TEST_ASSERT_MSG(launcher.Create("test.python.eterpythonlib"),
 					"CPythonLauncher::Create failed");
@@ -55,7 +59,8 @@ int main(int argc, char** argv)
 	// The gated entry points exist only when the mode is enabled: read the real
 	// wndMgr module dictionary instead of the C++ table.
 	const char* gated[] = {"RunKeyDown", "RunKeyUp", "RunMouseMove",
-						   "RunMouseLeftButtonDown", "RunMouseLeftButtonUp"};
+						   "RunMouseLeftButtonDown", "RunMouseLeftButtonUp",
+						   "RunFocusLost"};
 	PyObject* wndMgr = PyImport_ImportModule("wndMgr");
 	TEST_ASSERT_MSG(wndMgr != NULL, "wndMgr did not import");
 	for (std::size_t i = 0; i < sizeof(gated) / sizeof(gated[0]); ++i)
@@ -69,6 +74,30 @@ int main(int argc, char** argv)
 	Py_DECREF(wndMgr);
 	TEST_PASS(testroom ? "wndMgr.Run* present in testroom mode"
 					   : "wndMgr.Run* absent in normal mode");
+
+	if (testroom)
+	{
+		// E07 D1: the gated RunFocusLost dispatch reaches the window script
+		// callback through the same window-callback idiom as OnKeyUp.
+		const bool runOk = launcher.RunLine(
+			"import wndMgr\n"
+			"class FocusWindow(object):\n"
+			"    def __init__(self):\n"
+			"        self.hWnd = wndMgr.Register(self, 'GAME')\n"
+			"        wndMgr.Show(self.hWnd)\n"
+			"        self.lost = 0\n"
+			"    def OnFocusLost(self):\n"
+			"        self.lost += 1\n"
+			"focus_window = FocusWindow()\n"
+			"wndMgr.RunFocusLost()\n"
+			"focus_lost = focus_window.lost\n");
+		TEST_ASSERT_MSG(runOk, "the RunFocusLost dispatch snippet failed");
+		PyObject* mainDict = PyModule_GetDict(PyImport_AddModule("__main__"));
+		PyObject* pyLost = PyDict_GetItemString(mainDict, "focus_lost");
+		TEST_ASSERT_MSG(pyLost != NULL && PyInt_AsLong(pyLost) == 1,
+						"wndMgr.RunFocusLost did not reach the window OnFocusLost callback");
+		TEST_PASS("wndMgr.RunFocusLost reaches the window OnFocusLost callback");
+	}
 
 	const std::vector<const char*> modules = {
 		"grp", "grpImage", "grpText", "grpThing", "wndMgr"};

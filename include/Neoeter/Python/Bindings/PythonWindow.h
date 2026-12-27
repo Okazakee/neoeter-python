@@ -142,6 +142,7 @@ namespace UI
 
 			CWindow* RunKeyDownEvent(int ikey);
 			int32_t RunKeyUpEvent(int ikey);
+			int32_t RunFocusLostEvent();
 			int32_t RunPressEscapeKeyEvent();
 			int32_t RunPressExitKeyEvent();
 
@@ -166,6 +167,7 @@ namespace UI
 
 			virtual int32_t OnKeyDown(int ikey);
 			virtual int32_t OnKeyUp(int ikey);
+			virtual int32_t OnFocusLost();
 			virtual int32_t OnPressEscapeKey();
 			virtual int32_t OnPressExitKey();
 			///////////////////////////////////////

@@ -201,6 +201,7 @@ module	wndMgr
   RegisterSlotWindow	callable
   RegisterTextLine	callable
   RegisterToggleButton	callable
+  RunFocusLost	callable
   RunKeyDown	callable
   RunKeyUp	callable
   RunMouseLeftButtonDown	callable

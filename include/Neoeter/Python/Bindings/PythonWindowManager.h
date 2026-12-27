@@ -141,6 +141,7 @@ namespace UI
 
 			void RunKeyDown(int vkey);
 			void RunKeyUp(int vkey);
+			void RunFocusLost();
 			void RunPressEscapeKey();
 			void RunPressExitKey();
 

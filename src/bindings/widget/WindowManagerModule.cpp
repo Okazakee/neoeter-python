@@ -126,6 +126,14 @@ ScriptObject* wndMgrSetScreenSize(ScriptObject* poSelf, ScriptObject* poArgs)
 	return Script_BuildNone();
 }
 
+// E07 D1: focus-loss notification through the same gated dispatch: the client
+// calls this on OS focus loss so a script-held drag/state is released.
+ScriptObject* wndMgrRunFocusLost(ScriptObject* poSelf, ScriptObject* poArgs)
+{
+	UI::CWindowManager::Instance().RunFocusLost();
+	return Script_BuildNone();
+}
+
 // Scripted input: forward synthetic events through the window manager's own
 // dispatch (CPythonApplication::OnKeyDown / OnMouseLeftButtonDown call these
 // on the platform input path).  Deterministic tests drive the real
@@ -215,6 +223,7 @@ static ScriptMethodDef s_methods[] =
 static ScriptMethodDef s_testroomMethods[] =
 	{
 		// Scripted input (deterministic input tests, same dispatch as the platform path)
+		{"RunFocusLost", wndMgrRunFocusLost, SCRIPT_VARARGS, NULL},
 		{"RunKeyDown", wndMgrRunKeyDown, SCRIPT_VARARGS, NULL},
 		{"RunKeyUp", wndMgrRunKeyUp, SCRIPT_VARARGS, NULL},
 		{"RunMouseMove", wndMgrRunMouseMove, SCRIPT_VARARGS, NULL},

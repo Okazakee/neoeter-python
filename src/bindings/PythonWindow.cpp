@@ -533,6 +533,24 @@ namespace UI
 		return FALSE;
 	}
 
+	int32_t CWindow::RunFocusLostEvent()
+	{
+		if (OnFocusLost())
+			return TRUE;
+
+		TWindowContainer::reverse_iterator itor;
+		for (itor = m_pChildList.rbegin(); itor != m_pChildList.rend(); ++itor)
+		{
+			CWindow* pWindow = *itor;
+
+			if (pWindow->IsShow())
+				if (pWindow->RunFocusLostEvent())
+					return TRUE;
+		}
+
+		return FALSE;
+	}
+
 	int32_t CWindow::RunPressEscapeKeyEvent()
 	{
 		TWindowContainer::reverse_iterator itor;
@@ -741,6 +759,18 @@ namespace UI
 		if (Script_CallMethod(m_poHandler, "OnKeyUp", Script_BuildValue("(i)", ikey), &lValue))
 			if (0 != lValue)
 				return TRUE;
+
+		return FALSE;
+	}
+
+	int32_t CWindow::OnFocusLost()
+	{
+		// E07 D1: OS focus-loss notification. Optional handler like every other
+		// window callback: a window without OnFocusLost is not an error, and a
+		// handler returning None is treated as handled (notification only).
+		bool bHandled = false;
+		if (Script_CallMethod(m_poHandler, "OnFocusLost", BuildEmptyTuple(), &bHandled) && bHandled)
+			return TRUE;
 
 		return FALSE;
 	}
