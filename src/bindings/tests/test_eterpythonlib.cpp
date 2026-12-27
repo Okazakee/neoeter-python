@@ -3,8 +3,11 @@
 #include <Neoeter/Python/Bindings/PythonWindow.h>
 #include <Neoeter/Python/Host/PythonLauncher.h>
 #include <Neoeter/Python/Host/PythonUtils.h>
+#include <Neoeter/Model/Grn/ThingInstance.h>
+#include <Neoeter/Render/GrpObjectInstance.h>
 #include <cassert>
 #include <cmath>
+#include <cstdint>
 #include <cstdio>
 #include <cstring>
 #include <string>
@@ -211,6 +214,44 @@ namespace
 		std::printf("[PASS] test_grp_module\n");
 	}
 
+	void test_grpthing_transform_commit()
+	{
+		// E07: grpThing.SetPosition/SetRotation must commit the transform into
+		// the object's world matrix.  The engine only rebuilds it in
+		// CGraphicObjectInstance::Transform(), which the game calls from
+		// CActorInstance::INSTANCEBASE_Transform(); a script has no such call,
+		// so the binding has to do it or the deformed model keeps rendering at
+		// the model origin.
+		CPythonLauncher& launcher = CPythonLauncher::Instance();
+
+		CGraphicThingInstance* pInstance = new CGraphicThingInstance();
+		const int64_t handle = static_cast<int64_t>(reinterpret_cast<intptr_t>(pInstance));
+
+		char snippet[512];
+		std::snprintf(snippet, sizeof(snippet),
+			"import grpThing\n"
+			"grpThing.SetPosition(%lld, 120.0, -45.0, 30.0)\n"
+			"grpThing.SetRotation(%lld, 90.0)\n"
+			"grpThing.SetPosition(%lld, 120.0, -45.0, 30.0)\n",
+			static_cast<long long>(handle), static_cast<long long>(handle),
+			static_cast<long long>(handle));
+		const bool runOk = launcher.RunLine(snippet);
+		assert(runOk);
+
+		const D3DXMATRIX& mat = pInstance->GetTransform();
+		assert(std::fabs(mat._41 - 120.0f) < 1e-3f);
+		assert(std::fabs(mat._42 + 45.0f) < 1e-3f);
+		assert(std::fabs(mat._43 - 30.0f) < 1e-3f);
+		// rotation 90 degrees about z: model +x maps to world +y (row-major)
+		assert(std::fabs(mat._11) < 1e-3f);
+		assert(std::fabs(mat._12 - 1.0f) < 1e-3f);
+		assert(std::fabs(mat._21 + 1.0f) < 1e-3f);
+		assert(std::fabs(mat._22) < 1e-3f);
+
+		delete pInstance;
+		std::printf("[PASS] test_grpthing_transform_commit\n");
+	}
+
 } // namespace
 
 int main()
@@ -233,6 +274,7 @@ int main()
 	test_wndmgr_controls();
 	test_window_event_routing();
 	test_grp_module();
+	test_grpthing_transform_commit();
 
 	std::printf("All EterPythonLib tests passed successfully!\n");
 	return 0;

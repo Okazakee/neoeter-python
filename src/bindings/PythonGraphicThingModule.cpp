@@ -108,6 +108,12 @@ ScriptObject* grpSetThingPosition(ScriptObject* poSelf, ScriptObject* poArgs)
 		return Script_BuildException();
 
 	pThingInstance->SetPosition(x, y, z);
+	// E07: the script is the caller here, so it cannot commit the transform the
+	// way CActorInstance::INSTANCEBASE_Transform does.  Transform() rebuilds the
+	// world matrix from the rotation + position and is otherwise only called by
+	// effects, so without it SetPosition/SetRotation never reached the deformed
+	// model (the thing kept rendering at the model origin).
+	pThingInstance->Transform();
 	return Script_BuildNone();
 }
 
@@ -122,6 +128,8 @@ ScriptObject* grpSetThingRotation(ScriptObject* poSelf, ScriptObject* poArgs)
 		return Script_BuildException();
 
 	pThingInstance->SetRotation(fDegree);
+	// E07: commit the rotation into the world matrix (see grpSetThingPosition).
+	pThingInstance->Transform();
 	return Script_BuildNone();
 }
 
