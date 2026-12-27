@@ -75,6 +75,23 @@ int main(int argc, char** argv)
 	TEST_PASS(testroom ? "wndMgr.Run* present in testroom mode"
 					   : "wndMgr.Run* absent in normal mode");
 
+	// E07 D6: the actor observation getters are gated the same way (only in
+	// testroom mode; they read the engine world matrix).
+	const char* gatedThing[] = {"GetPosition", "GetRotation"};
+	PyObject* grpThing = PyImport_ImportModule("grpThing");
+	TEST_ASSERT_MSG(grpThing != NULL, "grpThing did not import");
+	for (std::size_t i = 0; i < sizeof(gatedThing) / sizeof(gatedThing[0]); ++i)
+	{
+		const int present = PyObject_HasAttrString(grpThing, gatedThing[i]);
+		if (testroom)
+			TEST_ASSERT_MSG(present == 1, "testroom mode must expose grpThing.GetPosition/GetRotation");
+		else
+			TEST_ASSERT_MSG(present == 0, "normal mode must not expose grpThing.GetPosition/GetRotation");
+	}
+	Py_DECREF(grpThing);
+	TEST_PASS(testroom ? "grpThing.GetPosition/GetRotation present in testroom mode"
+					   : "grpThing.GetPosition/GetRotation absent in normal mode");
+
 	if (testroom)
 	{
 		// E07 D1: the gated RunFocusLost dispatch reaches the window script

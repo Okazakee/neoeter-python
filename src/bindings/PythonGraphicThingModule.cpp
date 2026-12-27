@@ -1,4 +1,8 @@
 #include <Neoeter/Python/Bindings/StdAfx.h>
+#include <Neoeter/Python/Bindings/TestroomMode.h>
+
+#include <cmath>
+#include <vector>
 
 bool ScriptTuple_GetThingInstance(ScriptObject* poArgs, int pos, CGraphicThingInstance** ppRetThingInstance)
 {
@@ -242,8 +246,42 @@ ScriptObject* grpThingGetLocalTime(ScriptObject* poSelf, ScriptObject* poArgs)
 	return Script_BuildValue("f", pThingInstance->GetLocalTime());
 }
 
+// E07 D6: testroom-only observation of the actor transform.  Both getters read
+// the ACTUAL engine world matrix (what CGraphicObjectInstance::Transform()
+// committed and what the deformed model renders with), never a value cached
+// from the setter call, so the scene can verify the submitted transform.
+ScriptObject* grpThingGetPosition(ScriptObject* poSelf, ScriptObject* poArgs)
+{
+	if (ScriptTuple_Size(poArgs) != 1)
+		return Script_BuildException("grpThing.GetPosition expects 1 argument (thing)");
+
+	CGraphicThingInstance* pThingInstance;
+	if (!ScriptTuple_GetThingInstance(poArgs, 0, &pThingInstance))
+		return Script_BuildException();
+
+	const D3DXMATRIX& mat = pThingInstance->GetTransform();
+	return Script_BuildValue("fff", mat._41, mat._42, mat._43);
+}
+
+ScriptObject* grpThingGetRotation(ScriptObject* poSelf, ScriptObject* poArgs)
+{
+	if (ScriptTuple_Size(poArgs) != 1)
+		return Script_BuildException("grpThing.GetRotation expects 1 argument (thing)");
+
+	CGraphicThingInstance* pThingInstance;
+	if (!ScriptTuple_GetThingInstance(poArgs, 0, &pThingInstance))
+		return Script_BuildException();
+
+	// z rotation recovered from the world matrix rows: SetRotation writes
+	// D3DXMatrixRotationZ, so model +x maps to (m._11, m._12)
+	const D3DXMATRIX& mat = pThingInstance->GetTransform();
+	const float fDegree = static_cast<float>(std::atan2(mat._12, mat._11) * 57.29577951308232);
+	return Script_BuildValue("f", fDegree);
+}
+
 void initgrpThing()
 {
+	// Always registered, in normal and testroom mode alike.
 	static ScriptMethodDef s_methods[] =
 		{
 			{"Update", grpThingUpdate, SCRIPT_VARARGS, NULL},
@@ -261,5 +299,33 @@ void initgrpThing()
 			{NULL, NULL, 0, NULL},
 		};
 
-	ScriptModule_Create("grpThing", s_methods);
+	// E07 gating: the actor observation getters exist only in testroom mode
+	// (the mode was frozen through TestroomMode_Initialize before any module
+	// registration); standalone registration defaults to off.
+	static ScriptMethodDef s_testroomMethods[] =
+		{
+			{"GetPosition", grpThingGetPosition, SCRIPT_VARARGS, NULL},
+			{"GetRotation", grpThingGetRotation, SCRIPT_VARARGS, NULL},
+			{NULL, NULL, 0, NULL},
+		};
+
+	const uint32_t baseCount = sizeof(s_methods) / sizeof(s_methods[0]) - 1;
+	if (!TestroomMode_IsEnabled())
+	{
+		ScriptModule_Create("grpThing", s_methods);
+		return;
+	}
+
+	// The frozen mode cannot change after startup, so the merged table is
+	// built once and stays alive for the module dictionary.
+	static std::vector<ScriptMethodDef> s_enabledMethods;
+	if (s_enabledMethods.empty())
+	{
+		const uint32_t testroomCount = sizeof(s_testroomMethods) / sizeof(s_testroomMethods[0]) - 1;
+		s_enabledMethods.assign(s_methods, s_methods + baseCount);
+		s_enabledMethods.insert(s_enabledMethods.end(), s_testroomMethods, s_testroomMethods + testroomCount);
+		ScriptMethodDef terminator = {NULL, NULL, 0, NULL};
+		s_enabledMethods.push_back(terminator);
+	}
+	ScriptModule_Create("grpThing", &s_enabledMethods[0]);
 }

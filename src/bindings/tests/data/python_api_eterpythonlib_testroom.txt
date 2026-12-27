@@ -97,6 +97,8 @@ module	grpThing
   Delete	callable
   Generate	callable
   GetLocalTime	callable
+  GetPosition	callable
+  GetRotation	callable
   RegisterMotion	callable
   Render	callable
   SetFileName	callable
