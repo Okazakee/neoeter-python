@@ -1,4 +1,5 @@
 #include <Neoeter/Python/Bindings/StdAfx.h>
+#include <cstring>
 #include <Neoeter/Render/StateManager.h>
 #include <Neoeter/Render/JpegFile.h>
 #include <Neoeter/Python/Bindings/PythonGraphic.h>
@@ -82,14 +83,20 @@ void CPythonGraphic::SetCursorPosition(int x, int y)
 
 void CPythonGraphic::SetOmniLight()
 {
-	// Set up a material
+	// Set up a material.  Zero-initialised: SetOmniLight only fills
+	// Ambient/Diffuse/Emissive (and not Specular/Power on the material nor
+	// Specular on the light), and those members reach the GL/D3D state
+	// every frame (E07-RF2: a NaN from the stack turned the lit green
+	// channel of the 3C actor into NaN).
 	D3DMATERIAL9 Material;
+	std::memset(&Material, 0, sizeof(Material));
 	Material.Ambient = D3DXCOLOR(0.3f, 0.3f, 0.3f, 1.0f);
 	Material.Diffuse = D3DXCOLOR(1.0f, 1.0f, 1.0f, 1.0f);
 	Material.Emissive = D3DXCOLOR(0.1f, 0.1f, 0.1f, 1.0f);
 	STATEMANAGER.SetMaterial(&Material);
 
 	D3DLIGHT9 Light;
+	std::memset(&Light, 0, sizeof(Light));
 	Light.Type = D3DLIGHT_SPOT;
 	Light.Position = D3DXVECTOR3(50.0f, 150.0f, 350.0f);
 	Light.Direction = D3DXVECTOR3(-0.15f, -0.3f, -0.9f);
