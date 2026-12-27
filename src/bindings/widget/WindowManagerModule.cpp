@@ -123,6 +123,69 @@ ScriptObject* wndMgrSetScreenSize(ScriptObject* poSelf, ScriptObject* poArgs)
 	return Script_BuildNone();
 }
 
+// Scripted input: forward synthetic events through the window manager's own
+// dispatch (CPythonApplication::OnKeyDown / OnMouseLeftButtonDown call these
+// on the platform input path).  Deterministic tests drive the real
+// window -> handler chain without a keyboard or a pointer.
+ScriptObject* wndMgrRunKeyDown(ScriptObject* poSelf, ScriptObject* poArgs)
+{
+	int vkey;
+	if (!ScriptTuple_GetInteger(poArgs, 0, &vkey))
+		return Script_BuildException();
+
+	UI::CWindowManager::Instance().RunKeyDown(vkey);
+	return Script_BuildNone();
+}
+
+ScriptObject* wndMgrRunKeyUp(ScriptObject* poSelf, ScriptObject* poArgs)
+{
+	int vkey;
+	if (!ScriptTuple_GetInteger(poArgs, 0, &vkey))
+		return Script_BuildException();
+
+	UI::CWindowManager::Instance().RunKeyUp(vkey);
+	return Script_BuildNone();
+}
+
+ScriptObject* wndMgrRunMouseMove(ScriptObject* poSelf, ScriptObject* poArgs)
+{
+	int x;
+	if (!ScriptTuple_GetInteger(poArgs, 0, &x))
+		return Script_BuildException();
+	int y;
+	if (!ScriptTuple_GetInteger(poArgs, 1, &y))
+		return Script_BuildException();
+
+	UI::CWindowManager::Instance().RunMouseMove(x, y);
+	return Script_BuildNone();
+}
+
+ScriptObject* wndMgrRunMouseLeftButtonDown(ScriptObject* poSelf, ScriptObject* poArgs)
+{
+	int x;
+	if (!ScriptTuple_GetInteger(poArgs, 0, &x))
+		return Script_BuildException();
+	int y;
+	if (!ScriptTuple_GetInteger(poArgs, 1, &y))
+		return Script_BuildException();
+
+	UI::CWindowManager::Instance().RunMouseLeftButtonDown(x, y);
+	return Script_BuildNone();
+}
+
+ScriptObject* wndMgrRunMouseLeftButtonUp(ScriptObject* poSelf, ScriptObject* poArgs)
+{
+	int x;
+	if (!ScriptTuple_GetInteger(poArgs, 0, &x))
+		return Script_BuildException();
+	int y;
+	if (!ScriptTuple_GetInteger(poArgs, 1, &y))
+		return Script_BuildException();
+
+	UI::CWindowManager::Instance().RunMouseLeftButtonUp(x, y);
+	return Script_BuildNone();
+}
+
 static ScriptMethodDef s_methods[] =
 	{
 		// WindowManager
@@ -136,6 +199,12 @@ static ScriptMethodDef s_methods[] =
 		{"GetAspect", wndMgrGetAspect, SCRIPT_VARARGS, NULL},
 		{"GetHyperlink", wndMgrGetHyperlink, SCRIPT_VARARGS, NULL},
 		{"OnceIgnoreMouseLeftButtonUpEvent", wndMgrOnceIgnoreMouseLeftButtonUpEvent, SCRIPT_VARARGS, NULL},
+		// Scripted input (deterministic input tests, same dispatch as the platform path)
+		{"RunKeyDown", wndMgrRunKeyDown, SCRIPT_VARARGS, NULL},
+		{"RunKeyUp", wndMgrRunKeyUp, SCRIPT_VARARGS, NULL},
+		{"RunMouseMove", wndMgrRunMouseMove, SCRIPT_VARARGS, NULL},
+		{"RunMouseLeftButtonDown", wndMgrRunMouseLeftButtonDown, SCRIPT_VARARGS, NULL},
+		{"RunMouseLeftButtonUp", wndMgrRunMouseLeftButtonUp, SCRIPT_VARARGS, NULL},
 		// For Debug
 		{"SetOutlineFlag", wndMgrSetOutlineFlag, SCRIPT_VARARGS, NULL},
 		{"ShowOverInWindowName", wndMgrShowOverInWindowName, SCRIPT_VARARGS, NULL},
