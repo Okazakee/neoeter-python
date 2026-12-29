@@ -35,8 +35,8 @@ static PyObject* py_time_sleep(PyObject* self, PyObject* args)
 	if (!PyArg_ParseTuple(args, "d", &secs))
 		return NULL;
 #if defined(_WIN32)
-	// nanosleep is POSIX; the Windows build uses the Win32 equivalent (T1.9).
-	Sleep((DWORD)(secs * 1000.0));
+	// nanosleep is POSIX; the Windows build uses the Win32 equivalent.
+	Sleep((uint32_t)(secs * 1000.0));
 #else
 	struct timespec ts;
 	ts.tv_sec = (time_t)secs;
@@ -361,6 +361,7 @@ CPythonLauncher::~CPythonLauncher()
 
 void CPythonLauncher::Clear()
 {
+	CPythonScriptBackend::Instance().Uninstall();
 	Py_Finalize();
 }
 
@@ -555,6 +556,9 @@ bool CPythonLauncher::Create(const char* c_szProgramName)
 	init_embedded_time();
 	init_embedded_math();
 
+	// Expose the runtime-neutral native modules (registered now or later).
+	CPythonScriptBackend::Instance().Install();
+
 	if (!RunLine("import __main__"))
 		return false;
 
@@ -641,7 +645,7 @@ bool CPythonLauncher::RunMemoryTextFile(const char* c_szFileName, std::shared_pt
 
 	// ConvertPythonTextFormat
 	{
-		for (UINT i = 0; i < fileData->size(); ++i)
+		for (uint32_t i = 0; i < fileData->size(); ++i)
 		{
 			if ((*fileData)[i] != 13)
 				stConvFileData += (*fileData)[i];
@@ -654,7 +658,7 @@ bool CPythonLauncher::RunMemoryTextFile(const char* c_szFileName, std::shared_pt
 	stConvFileData += "', ";
 	stConvFileData += "'exec'))";
 
-	const CHAR* c_pcConvFileData = stConvFileData.c_str();
+	const char* c_pcConvFileData = stConvFileData.c_str();
 	return RunLine(c_pcConvFileData);
 }
 
@@ -686,14 +690,24 @@ bool CPythonLauncher::RunLine(const char* c_szSrc)
 
 const char* CPythonLauncher::GetError()
 {
+	if (!PyErr_Occurred())
+		return "";
+
 	PyObject* exc;
 	PyObject* v;
 	PyObject* tb;
 
 	PyErr_Fetch(&exc, &v, &tb);
 
-	if (PyString_Check(v))
-		return PyString_AS_STRING(v);
+	static std::string s_error;
+	s_error.clear();
 
-	return "";
+	if (v && PyString_Check(v))
+		s_error = PyString_AS_STRING(v);
+
+	Py_XDECREF(exc);
+	Py_XDECREF(v);
+	Py_XDECREF(tb);
+
+	return s_error.c_str();
 }

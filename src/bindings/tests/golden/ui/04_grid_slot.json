@@ -1,0 +1,8 @@
+{"windows":[
+  {"type":"CLayer","name":"GAME","x":0,"y":0,"width":0,"height":0,"show":true,"flags":0,"hAlign":0,"vAlign":0,"parent":"root","children":1},
+    {"type":"CGridSlotWindow","name":"GridBag","x":60,"y":40,"width":320,"height":240,"show":true,"flags":0,"hAlign":0,"vAlign":0,"parent":"GAME","children":0,"slots":12,"gridX":4,"gridY":3},
+  {"type":"CLayer","name":"UI_BOTTOM","x":0,"y":0,"width":0,"height":0,"show":true,"flags":0,"hAlign":0,"vAlign":0,"parent":"root","children":0},
+  {"type":"CLayer","name":"UI","x":0,"y":0,"width":0,"height":0,"show":true,"flags":0,"hAlign":0,"vAlign":0,"parent":"root","children":0},
+  {"type":"CLayer","name":"TOP_MOST","x":0,"y":0,"width":0,"height":0,"show":true,"flags":0,"hAlign":0,"vAlign":0,"parent":"root","children":0},
+  {"type":"CLayer","name":"CURTAIN","x":0,"y":0,"width":0,"height":0,"show":true,"flags":0,"hAlign":0,"vAlign":0,"parent":"root","children":0}
+]}

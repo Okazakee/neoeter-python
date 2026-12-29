@@ -4,23 +4,23 @@
 #include <Neoeter/Python/Bindings/PythonSlotWindow.h>
 #include <Neoeter/Python/Bindings/PythonWindowManager.h>
 
-BOOL g_bOutlineBoxEnable = FALSE;
+int32_t g_bOutlineBoxEnable = FALSE;
 
 namespace UI
 {
 
-	CWindow::CWindow(PyObject* ppyObject) : m_x(0),
-											m_y(0),
-											m_lWidth(0),
-											m_lHeight(0),
-											m_bShow(false),
-											m_dwFlag(0),
-											m_poHandler(ppyObject),
-											m_pParent(NULL),
-											m_isUpdatingChildren(FALSE)
+	CWindow::CWindow(ScriptObject* ppyObject) : m_x(0),
+												m_y(0),
+												m_lWidth(0),
+												m_lHeight(0),
+												m_bShow(false),
+												m_dwFlag(0),
+												m_poHandler(ppyObject),
+												m_pParent(NULL),
+												m_isUpdatingChildren(FALSE)
 	{
 #ifdef _DEBUG
-		static DWORD DEBUG_dwGlobalCounter = 0;
+		static uint32_t DEBUG_dwGlobalCounter = 0;
 		DEBUG_dwCounter = DEBUG_dwGlobalCounter++;
 
 		m_strName = "!!debug";
@@ -36,18 +36,18 @@ namespace UI
 	{
 	}
 
-	DWORD CWindow::Type()
+	uint32_t CWindow::Type()
 	{
-		static DWORD s_dwType = GetCRC32("CWindow", strlen("CWindow"));
+		static uint32_t s_dwType = GetCRC32("CWindow", strlen("CWindow"));
 		return (s_dwType);
 	}
 
-	BOOL CWindow::IsType(DWORD dwType)
+	int32_t CWindow::IsType(uint32_t dwType)
 	{
 		return OnIsType(dwType);
 	}
 
-	BOOL CWindow::OnIsType(DWORD dwType)
+	int32_t CWindow::OnIsType(uint32_t dwType)
 	{
 		if (CWindow::Type() == dwType)
 			return TRUE;
@@ -163,10 +163,7 @@ namespace UI
 		if (!IsShow())
 			return;
 
-		static PyObject* poFuncName_OnUpdate = PyString_InternFromString("OnUpdate");
-
-		// PyCallClassMemberFunc(m_poHandler, "OnUpdate", BuildEmptyTuple());
-		PyCallClassMemberFunc_ByPyString(m_poHandler, poFuncName_OnUpdate, BuildEmptyTuple());
+		Script_CallMethod(m_poHandler, "OnUpdate", BuildEmptyTuple());
 	}
 
 	void CWindow::OnRender()
@@ -177,8 +174,8 @@ namespace UI
 		if (!IsShow())
 			return;
 
-		// PyCallClassMemberFunc(m_poHandler, "OnRender", BuildEmptyTuple());
-		PyCallClassMemberFunc(m_poHandler, "OnRender", BuildEmptyTuple());
+		// Script_CallMethod(m_poHandler, "OnRender", BuildEmptyTuple());
+		Script_CallMethod(m_poHandler, "OnRender", BuildEmptyTuple());
 	}
 
 	void CWindow::SetName(const char* c_szName)
@@ -195,13 +192,13 @@ namespace UI
 		m_rect.bottom = m_rect.top + m_lHeight;
 	}
 
-	void CWindow::SetHorizontalAlign(DWORD dwAlign)
+	void CWindow::SetHorizontalAlign(uint32_t dwAlign)
 	{
 		m_HorizontalAlign = (EHorizontalAlign)dwAlign;
 		UpdateRect();
 	}
 
-	void CWindow::SetVerticalAlign(DWORD dwAlign)
+	void CWindow::SetVerticalAlign(uint32_t dwAlign)
 	{
 		m_VerticalAlign = (EVerticalAlign)dwAlign;
 		UpdateRect();
@@ -387,33 +384,33 @@ namespace UI
 
 	void CWindow::OnMouseDrag(long lx, long ly)
 	{
-		PyCallClassMemberFunc(m_poHandler, "OnMouseDrag", Py_BuildValue("(ii)", lx, ly));
+		Script_CallMethod(m_poHandler, "OnMouseDrag", Script_BuildValue("(ii)", lx, ly));
 	}
 
 	void CWindow::OnMoveWindow(long lx, long ly)
 	{
-		PyCallClassMemberFunc(m_poHandler, "OnMoveWindow", Py_BuildValue("(ii)", lx, ly));
+		Script_CallMethod(m_poHandler, "OnMoveWindow", Script_BuildValue("(ii)", lx, ly));
 	}
 
 	void CWindow::OnSetFocus()
 	{
-		// PyCallClassMemberFunc(m_poHandler, "OnSetFocus", BuildEmptyTuple());
-		PyCallClassMemberFunc(m_poHandler, "OnSetFocus", BuildEmptyTuple());
+		// Script_CallMethod(m_poHandler, "OnSetFocus", BuildEmptyTuple());
+		Script_CallMethod(m_poHandler, "OnSetFocus", BuildEmptyTuple());
 	}
 
 	void CWindow::OnKillFocus()
 	{
-		PyCallClassMemberFunc(m_poHandler, "OnKillFocus", BuildEmptyTuple());
+		Script_CallMethod(m_poHandler, "OnKillFocus", BuildEmptyTuple());
 	}
 
 	void CWindow::OnMouseOverIn()
 	{
-		PyCallClassMemberFunc(m_poHandler, "OnMouseOverIn", BuildEmptyTuple());
+		Script_CallMethod(m_poHandler, "OnMouseOverIn", BuildEmptyTuple());
 	}
 
 	void CWindow::OnMouseOverOut()
 	{
-		PyCallClassMemberFunc(m_poHandler, "OnMouseOverOut", BuildEmptyTuple());
+		Script_CallMethod(m_poHandler, "OnMouseOverOut", BuildEmptyTuple());
 	}
 
 	void CWindow::OnMouseOver()
@@ -422,20 +419,20 @@ namespace UI
 
 	void CWindow::OnDrop()
 	{
-		PyCallClassMemberFunc(m_poHandler, "OnDrop", BuildEmptyTuple());
+		Script_CallMethod(m_poHandler, "OnDrop", BuildEmptyTuple());
 	}
 
 	void CWindow::OnTop()
 	{
-		PyCallClassMemberFunc(m_poHandler, "OnTop", BuildEmptyTuple());
+		Script_CallMethod(m_poHandler, "OnTop", BuildEmptyTuple());
 	}
 
 	void CWindow::OnIMEUpdate()
 	{
-		PyCallClassMemberFunc(m_poHandler, "OnIMEUpdate", BuildEmptyTuple());
+		Script_CallMethod(m_poHandler, "OnIMEUpdate", BuildEmptyTuple());
 	}
 
-	BOOL CWindow::RunIMETabEvent()
+	int32_t CWindow::RunIMETabEvent()
 	{
 		if (!IsRendering())
 			return FALSE;
@@ -455,7 +452,7 @@ namespace UI
 		return FALSE;
 	}
 
-	BOOL CWindow::RunIMEReturnEvent()
+	int32_t CWindow::RunIMEReturnEvent()
 	{
 		if (!IsRendering())
 			return FALSE;
@@ -475,7 +472,7 @@ namespace UI
 		return FALSE;
 	}
 
-	BOOL CWindow::RunIMEKeyDownEvent(int ikey)
+	int32_t CWindow::RunIMEKeyDownEvent(int ikey)
 	{
 		if (!IsRendering())
 			return FALSE;
@@ -518,7 +515,7 @@ namespace UI
 		return NULL;
 	}
 
-	BOOL CWindow::RunKeyUpEvent(int ikey)
+	int32_t CWindow::RunKeyUpEvent(int ikey)
 	{
 		if (OnKeyUp(ikey))
 			return TRUE;
@@ -536,7 +533,25 @@ namespace UI
 		return FALSE;
 	}
 
-	BOOL CWindow::RunPressEscapeKeyEvent()
+	int32_t CWindow::RunFocusLostEvent()
+	{
+		if (OnFocusLost())
+			return TRUE;
+
+		TWindowContainer::reverse_iterator itor;
+		for (itor = m_pChildList.rbegin(); itor != m_pChildList.rend(); ++itor)
+		{
+			CWindow* pWindow = *itor;
+
+			if (pWindow->IsShow())
+				if (pWindow->RunFocusLostEvent())
+					return TRUE;
+		}
+
+		return FALSE;
+	}
+
+	int32_t CWindow::RunPressEscapeKeyEvent()
 	{
 		TWindowContainer::reverse_iterator itor;
 		for (itor = m_pChildList.rbegin(); itor != m_pChildList.rend(); ++itor)
@@ -554,7 +569,7 @@ namespace UI
 		return FALSE;
 	}
 
-	BOOL CWindow::RunPressExitKeyEvent()
+	int32_t CWindow::RunPressExitKeyEvent()
 	{
 		TWindowContainer::reverse_iterator itor;
 		for (itor = m_pChildList.rbegin(); itor != m_pChildList.rend(); ++itor)
@@ -572,196 +587,208 @@ namespace UI
 		return FALSE;
 	}
 
-	BOOL CWindow::OnMouseLeftButtonDown()
+	int32_t CWindow::OnMouseLeftButtonDown()
 	{
 		long lValue;
-		if (PyCallClassMemberFunc(m_poHandler, "OnMouseLeftButtonDown", BuildEmptyTuple(), &lValue))
+		if (Script_CallMethod(m_poHandler, "OnMouseLeftButtonDown", BuildEmptyTuple(), &lValue))
 			if (0 != lValue)
 				return TRUE;
 
 		return FALSE;
 	}
 
-	BOOL CWindow::OnMouseLeftButtonUp()
+	int32_t CWindow::OnMouseLeftButtonUp()
 	{
-		PyCallClassMemberFunc(m_poHandler, "OnMouseLeftButtonUp", BuildEmptyTuple());
+		Script_CallMethod(m_poHandler, "OnMouseLeftButtonUp", BuildEmptyTuple());
 		return TRUE; // NOTE : ButtonUp은 예외로 무조건 TRUE
 	}
 
-	BOOL CWindow::OnMouseLeftButtonDoubleClick()
+	int32_t CWindow::OnMouseLeftButtonDoubleClick()
 	{
 		long lValue;
-		if (PyCallClassMemberFunc(m_poHandler, "OnMouseLeftButtonDoubleClick", BuildEmptyTuple(), &lValue))
+		if (Script_CallMethod(m_poHandler, "OnMouseLeftButtonDoubleClick", BuildEmptyTuple(), &lValue))
 			if (0 != lValue)
 				return TRUE;
 
 		return FALSE;
 	}
 
-	BOOL CWindow::OnMouseRightButtonDown()
+	int32_t CWindow::OnMouseRightButtonDown()
 	{
 		long lValue;
-		if (PyCallClassMemberFunc(m_poHandler, "OnMouseRightButtonDown", BuildEmptyTuple(), &lValue))
+		if (Script_CallMethod(m_poHandler, "OnMouseRightButtonDown", BuildEmptyTuple(), &lValue))
 			if (0 != lValue)
 				return TRUE;
 
 		return FALSE;
 	}
 
-	BOOL CWindow::OnMouseRightButtonUp()
+	int32_t CWindow::OnMouseRightButtonUp()
 	{
 		long lValue;
-		if (PyCallClassMemberFunc(m_poHandler, "OnMouseRightButtonUp", BuildEmptyTuple(), &lValue))
+		if (Script_CallMethod(m_poHandler, "OnMouseRightButtonUp", BuildEmptyTuple(), &lValue))
 			if (0 != lValue)
 				return TRUE;
 
 		return FALSE;
 	}
 
-	BOOL CWindow::OnMouseRightButtonDoubleClick()
+	int32_t CWindow::OnMouseRightButtonDoubleClick()
 	{
 		long lValue;
-		if (PyCallClassMemberFunc(m_poHandler, "OnMouseRightButtonDoubleClick", BuildEmptyTuple(), &lValue))
+		if (Script_CallMethod(m_poHandler, "OnMouseRightButtonDoubleClick", BuildEmptyTuple(), &lValue))
 			if (0 != lValue)
 				return TRUE;
 
 		return FALSE;
 	}
 
-	BOOL CWindow::OnMouseMiddleButtonDown()
+	int32_t CWindow::OnMouseMiddleButtonDown()
 	{
 		long lValue;
-		if (PyCallClassMemberFunc(m_poHandler, "OnMouseMiddleButtonDown", BuildEmptyTuple(), &lValue))
+		if (Script_CallMethod(m_poHandler, "OnMouseMiddleButtonDown", BuildEmptyTuple(), &lValue))
 			if (0 != lValue)
 				return TRUE;
 
 		return FALSE;
 	}
 
-	BOOL CWindow::OnMouseMiddleButtonUp()
+	int32_t CWindow::OnMouseMiddleButtonUp()
 	{
 		long lValue;
-		if (PyCallClassMemberFunc(m_poHandler, "OnMouseMiddleButtonUp", BuildEmptyTuple(), &lValue))
+		if (Script_CallMethod(m_poHandler, "OnMouseMiddleButtonUp", BuildEmptyTuple(), &lValue))
 			if (0 != lValue)
 				return TRUE;
 
 		return FALSE;
 	}
 
-	BOOL CWindow::OnIMETabEvent()
+	int32_t CWindow::OnIMETabEvent()
 	{
 		long lValue;
-		if (PyCallClassMemberFunc(m_poHandler, "OnIMETab", BuildEmptyTuple(), &lValue))
+		if (Script_CallMethod(m_poHandler, "OnIMETab", BuildEmptyTuple(), &lValue))
 			if (0 != lValue)
 				return TRUE;
 
 		return FALSE;
 	}
 
-	BOOL CWindow::OnIMEReturnEvent()
+	int32_t CWindow::OnIMEReturnEvent()
 	{
 		long lValue;
-		if (PyCallClassMemberFunc(m_poHandler, "OnIMEReturn", BuildEmptyTuple(), &lValue))
+		if (Script_CallMethod(m_poHandler, "OnIMEReturn", BuildEmptyTuple(), &lValue))
 			if (0 != lValue)
 				return TRUE;
 
 		return FALSE;
 	}
 
-	BOOL CWindow::OnIMEKeyDownEvent(int ikey)
+	int32_t CWindow::OnIMEKeyDownEvent(int ikey)
 	{
 		long lValue;
-		if (PyCallClassMemberFunc(m_poHandler, "OnIMEKeyDown", Py_BuildValue("(i)", ikey), &lValue))
+		if (Script_CallMethod(m_poHandler, "OnIMEKeyDown", Script_BuildValue("(i)", ikey), &lValue))
 			if (0 != lValue)
 				return TRUE;
 
 		return FALSE;
 	}
 
-	BOOL CWindow::OnIMEChangeCodePage()
+	int32_t CWindow::OnIMEChangeCodePage()
 	{
 		long lValue;
-		if (PyCallClassMemberFunc(m_poHandler, "OnIMEChangeCodePage", BuildEmptyTuple(), &lValue))
+		if (Script_CallMethod(m_poHandler, "OnIMEChangeCodePage", BuildEmptyTuple(), &lValue))
 			if (0 != lValue)
 				return TRUE;
 
 		return FALSE;
 	}
 
-	BOOL CWindow::OnIMEOpenCandidateListEvent()
+	int32_t CWindow::OnIMEOpenCandidateListEvent()
 	{
 		long lValue;
-		if (PyCallClassMemberFunc(m_poHandler, "OnIMEOpenCandidateList", BuildEmptyTuple(), &lValue))
+		if (Script_CallMethod(m_poHandler, "OnIMEOpenCandidateList", BuildEmptyTuple(), &lValue))
 			if (0 != lValue)
 				return TRUE;
 
 		return FALSE;
 	}
 
-	BOOL CWindow::OnIMECloseCandidateListEvent()
+	int32_t CWindow::OnIMECloseCandidateListEvent()
 	{
 		long lValue;
-		if (PyCallClassMemberFunc(m_poHandler, "OnIMECloseCandidateList", BuildEmptyTuple(), &lValue))
+		if (Script_CallMethod(m_poHandler, "OnIMECloseCandidateList", BuildEmptyTuple(), &lValue))
 			if (0 != lValue)
 				return TRUE;
 
 		return FALSE;
 	}
 
-	BOOL CWindow::OnIMEOpenReadingWndEvent()
+	int32_t CWindow::OnIMEOpenReadingWndEvent()
 	{
 		long lValue;
-		if (PyCallClassMemberFunc(m_poHandler, "OnIMEOpenReadingWnd", BuildEmptyTuple(), &lValue))
+		if (Script_CallMethod(m_poHandler, "OnIMEOpenReadingWnd", BuildEmptyTuple(), &lValue))
 			if (0 != lValue)
 				return TRUE;
 
 		return FALSE;
 	}
 
-	BOOL CWindow::OnIMECloseReadingWndEvent()
+	int32_t CWindow::OnIMECloseReadingWndEvent()
 	{
 		long lValue;
-		if (PyCallClassMemberFunc(m_poHandler, "OnIMECloseReadingWnd", BuildEmptyTuple(), &lValue))
+		if (Script_CallMethod(m_poHandler, "OnIMECloseReadingWnd", BuildEmptyTuple(), &lValue))
 			if (0 != lValue)
 				return TRUE;
 
 		return FALSE;
 	}
 
-	BOOL CWindow::OnKeyDown(int ikey)
+	int32_t CWindow::OnKeyDown(int ikey)
 	{
 		long lValue;
-		if (PyCallClassMemberFunc(m_poHandler, "OnKeyDown", Py_BuildValue("(i)", ikey), &lValue))
+		if (Script_CallMethod(m_poHandler, "OnKeyDown", Script_BuildValue("(i)", ikey), &lValue))
 			if (0 != lValue)
 				return TRUE;
 
 		return FALSE;
 	}
 
-	BOOL CWindow::OnKeyUp(int ikey)
+	int32_t CWindow::OnKeyUp(int ikey)
 	{
 		long lValue;
-		if (PyCallClassMemberFunc(m_poHandler, "OnKeyUp", Py_BuildValue("(i)", ikey), &lValue))
+		if (Script_CallMethod(m_poHandler, "OnKeyUp", Script_BuildValue("(i)", ikey), &lValue))
 			if (0 != lValue)
 				return TRUE;
 
 		return FALSE;
 	}
 
-	BOOL CWindow::OnPressEscapeKey()
+	int32_t CWindow::OnFocusLost()
+	{
+		// E07 D1: OS focus-loss notification. Optional handler like every other
+		// window callback: a window without OnFocusLost is not an error, and a
+		// handler returning None is treated as handled (notification only).
+		bool bHandled = false;
+		if (Script_CallMethod(m_poHandler, "OnFocusLost", BuildEmptyTuple(), &bHandled) && bHandled)
+			return TRUE;
+
+		return FALSE;
+	}
+
+	int32_t CWindow::OnPressEscapeKey()
 	{
 		long lValue;
-		if (PyCallClassMemberFunc(m_poHandler, "OnPressEscapeKey", BuildEmptyTuple(), &lValue))
+		if (Script_CallMethod(m_poHandler, "OnPressEscapeKey", BuildEmptyTuple(), &lValue))
 			if (0 != lValue)
 				return TRUE;
 
 		return FALSE;
 	}
 
-	BOOL CWindow::OnPressExitKey()
+	int32_t CWindow::OnPressExitKey()
 	{
 		long lValue;
-		if (PyCallClassMemberFunc(m_poHandler, "OnPressExitKey", BuildEmptyTuple(), &lValue))
+		if (Script_CallMethod(m_poHandler, "OnPressExitKey", BuildEmptyTuple(), &lValue))
 			if (0 != lValue)
 				return TRUE;
 
@@ -837,14 +864,14 @@ namespace UI
 	///////////////////////////////////////////////////////////////////////////////////////////////
 	///////////////////////////////////////////////////////////////////////////////////////////////
 
-	CBox::CBox(PyObject* ppyObject) : CWindow(ppyObject), m_dwColor(0xff000000)
+	CBox::CBox(ScriptObject* ppyObject) : CWindow(ppyObject), m_dwColor(0xff000000)
 	{
 	}
 	CBox::~CBox()
 	{
 	}
 
-	void CBox::SetColor(DWORD dwColor)
+	void CBox::SetColor(uint32_t dwColor)
 	{
 		m_dwColor = dwColor;
 	}
@@ -859,14 +886,14 @@ namespace UI
 	///////////////////////////////////////////////////////////////////////////////////////////////
 	///////////////////////////////////////////////////////////////////////////////////////////////
 
-	CBar::CBar(PyObject* ppyObject) : CWindow(ppyObject), m_dwColor(0xff000000)
+	CBar::CBar(ScriptObject* ppyObject) : CWindow(ppyObject), m_dwColor(0xff000000)
 	{
 	}
 	CBar::~CBar()
 	{
 	}
 
-	void CBar::SetColor(DWORD dwColor)
+	void CBar::SetColor(uint32_t dwColor)
 	{
 		m_dwColor = dwColor;
 	}
@@ -881,14 +908,14 @@ namespace UI
 	///////////////////////////////////////////////////////////////////////////////////////////////
 	///////////////////////////////////////////////////////////////////////////////////////////////
 
-	CLine::CLine(PyObject* ppyObject) : CWindow(ppyObject), m_dwColor(0xff000000)
+	CLine::CLine(ScriptObject* ppyObject) : CWindow(ppyObject), m_dwColor(0xff000000)
 	{
 	}
 	CLine::~CLine()
 	{
 	}
 
-	void CLine::SetColor(DWORD dwColor)
+	void CLine::SetColor(uint32_t dwColor)
 	{
 		m_dwColor = dwColor;
 	}
@@ -904,13 +931,13 @@ namespace UI
 	///////////////////////////////////////////////////////////////////////////////////////////////
 	///////////////////////////////////////////////////////////////////////////////////////////////
 
-	DWORD CBar3D::Type()
+	uint32_t CBar3D::Type()
 	{
-		static DWORD s_dwType = GetCRC32("CBar3D", strlen("CBar3D"));
+		static uint32_t s_dwType = GetCRC32("CBar3D", strlen("CBar3D"));
 		return (s_dwType);
 	}
 
-	CBar3D::CBar3D(PyObject* ppyObject) : CWindow(ppyObject)
+	CBar3D::CBar3D(ScriptObject* ppyObject) : CWindow(ppyObject)
 	{
 		m_dwLeftColor = D3DXCOLOR(0.2f, 0.2f, 0.2f, 1.0f);
 		m_dwRightColor = D3DXCOLOR(0.7f, 0.7f, 0.7f, 1.0f);
@@ -920,7 +947,7 @@ namespace UI
 	{
 	}
 
-	void CBar3D::SetColor(DWORD dwLeft, DWORD dwRight, DWORD dwCenter)
+	void CBar3D::SetColor(uint32_t dwLeft, uint32_t dwRight, uint32_t dwCenter)
 	{
 		m_dwLeftColor = dwLeft;
 		m_dwRightColor = dwRight;
@@ -947,7 +974,7 @@ namespace UI
 	///////////////////////////////////////////////////////////////////////////////////////////////
 	///////////////////////////////////////////////////////////////////////////////////////////////
 
-	CTextLine::CTextLine(PyObject* ppyObject) : CWindow(ppyObject)
+	CTextLine::CTextLine(ScriptObject* ppyObject) : CWindow(ppyObject)
 	{
 		m_TextInstance.SetColor(0.78f, 0.78f, 0.78f);
 		m_TextInstance.SetHorizonalAlign(CGraphicTextInstance::HORIZONTAL_ALIGN_LEFT);
@@ -970,19 +997,19 @@ namespace UI
 	{
 		m_TextInstance.SetVerticalAlign(iType);
 	}
-	void CTextLine::SetSecret(BOOL bFlag)
+	void CTextLine::SetSecret(int32_t bFlag)
 	{
 		m_TextInstance.SetSecret(bFlag ? true : false);
 	}
-	void CTextLine::SetOutline(BOOL bFlag)
+	void CTextLine::SetOutline(int32_t bFlag)
 	{
 		m_TextInstance.SetOutline(bFlag ? true : false);
 	}
-	void CTextLine::SetFeather(BOOL bFlag)
+	void CTextLine::SetFeather(int32_t bFlag)
 	{
 		m_TextInstance.SetFeather(bFlag ? true : false);
 	}
-	void CTextLine::SetMultiLine(BOOL bFlag)
+	void CTextLine::SetMultiLine(int32_t bFlag)
 	{
 		m_TextInstance.SetMultiLine(bFlag ? true : false);
 	}
@@ -996,7 +1023,7 @@ namespace UI
 		CGraphicText* pkResFont = static_cast<CGraphicText*>(pkRes);
 		m_TextInstance.SetTextPointer(pkResFont);
 	}
-	void CTextLine::SetFontColor(DWORD dwColor)
+	void CTextLine::SetFontColor(uint32_t dwColor)
 	{
 		m_TextInstance.SetColor(dwColor);
 	}
@@ -1066,7 +1093,7 @@ namespace UI
 	///////////////////////////////////////////////////////////////////////////////////////////////
 	///////////////////////////////////////////////////////////////////////////////////////////////
 
-	CNumberLine::CNumberLine(PyObject* ppyObject) : CWindow(ppyObject)
+	CNumberLine::CNumberLine(ScriptObject* ppyObject) : CWindow(ppyObject)
 	{
 		m_strPath = "d:/ymir work/ui/game/taskbar/";
 		m_iHorizontalAlign = HORIZONTAL_ALIGN_LEFT;
@@ -1102,7 +1129,7 @@ namespace UI
 
 		m_strNumber = c_szNumber;
 
-		for (DWORD i = 0; i < m_strNumber.size(); ++i)
+		for (uint32_t i = 0; i < m_strNumber.size(); ++i)
 		{
 			char cChar = m_strNumber[i];
 			std::string strImageFileName;
@@ -1170,7 +1197,7 @@ namespace UI
 
 	void CNumberLine::OnRender()
 	{
-		for (DWORD i = 0; i < m_ImageInstanceVector.size(); ++i)
+		for (uint32_t i = 0; i < m_ImageInstanceVector.size(); ++i)
 		{
 			m_ImageInstanceVector[i]->Render();
 		}
@@ -1199,7 +1226,7 @@ namespace UI
 				break;
 		}
 
-		for (DWORD i = 0; i < m_ImageInstanceVector.size(); ++i)
+		for (uint32_t i = 0; i < m_ImageInstanceVector.size(); ++i)
 		{
 			m_ImageInstanceVector[i]->SetPosition(ix, iy);
 			ix += m_ImageInstanceVector[i]->GetWidth();
@@ -1210,7 +1237,7 @@ namespace UI
 	///////////////////////////////////////////////////////////////////////////////////////////////
 	///////////////////////////////////////////////////////////////////////////////////////////////
 
-	CImageBox::CImageBox(PyObject* ppyObject) : CWindow(ppyObject)
+	CImageBox::CImageBox(ScriptObject* ppyObject) : CWindow(ppyObject)
 	{
 		m_pImageInstance = NULL;
 	}
@@ -1234,7 +1261,7 @@ namespace UI
 		}
 	}
 
-	BOOL CImageBox::LoadImage(const char* c_szFileName)
+	int32_t CImageBox::LoadImage(const char* c_szFileName)
 	{
 		if (!c_szFileName[0])
 			return FALSE;
@@ -1312,7 +1339,7 @@ namespace UI
 	///////////////////////////////////////////////////////////////////////////////////////////////
 	// MarkBox - 마크 출력용 UI 윈도우
 	///////////////////////////////////////////////////////////////////////////////////////////////
-	CMarkBox::CMarkBox(PyObject* ppyObject) : CWindow(ppyObject)
+	CMarkBox::CMarkBox(ScriptObject* ppyObject) : CWindow(ppyObject)
 	{
 		m_pMarkInstance = NULL;
 	}
@@ -1348,7 +1375,7 @@ namespace UI
 		UpdateRect();
 	}
 
-	void CMarkBox::SetScale(FLOAT fScale)
+	void CMarkBox::SetScale(float fScale)
 	{
 		if (!m_pMarkInstance)
 			return;
@@ -1356,7 +1383,7 @@ namespace UI
 		m_pMarkInstance->SetScale(fScale);
 	}
 
-	void CMarkBox::SetIndex(UINT uIndex)
+	void CMarkBox::SetIndex(uint32_t uIndex)
 	{
 		if (!m_pMarkInstance)
 			return;
@@ -1397,13 +1424,13 @@ namespace UI
 	///////////////////////////////////////////////////////////////////////////////////////////////
 	///////////////////////////////////////////////////////////////////////////////////////////////
 
-	DWORD CExpandedImageBox::Type()
+	uint32_t CExpandedImageBox::Type()
 	{
-		static DWORD s_dwType = GetCRC32("CExpandedImageBox", strlen("CExpandedImageBox"));
+		static uint32_t s_dwType = GetCRC32("CExpandedImageBox", strlen("CExpandedImageBox"));
 		return (s_dwType);
 	}
 
-	BOOL CExpandedImageBox::OnIsType(DWORD dwType)
+	int32_t CExpandedImageBox::OnIsType(uint32_t dwType)
 	{
 		if (CExpandedImageBox::Type() == dwType)
 			return TRUE;
@@ -1411,7 +1438,7 @@ namespace UI
 		return FALSE;
 	}
 
-	CExpandedImageBox::CExpandedImageBox(PyObject* ppyObject) : CImageBox(ppyObject)
+	CExpandedImageBox::CExpandedImageBox(ScriptObject* ppyObject) : CImageBox(ppyObject)
 	{
 	}
 	CExpandedImageBox::~CExpandedImageBox()
@@ -1485,13 +1512,13 @@ namespace UI
 	///////////////////////////////////////////////////////////////////////////////////////////////
 	///////////////////////////////////////////////////////////////////////////////////////////////
 
-	DWORD CAniImageBox::Type()
+	uint32_t CAniImageBox::Type()
 	{
-		static DWORD s_dwType = GetCRC32("CAniImageBox", strlen("CAniImageBox"));
+		static uint32_t s_dwType = GetCRC32("CAniImageBox", strlen("CAniImageBox"));
 		return (s_dwType);
 	}
 
-	BOOL CAniImageBox::OnIsType(DWORD dwType)
+	int32_t CAniImageBox::OnIsType(uint32_t dwType)
 	{
 		if (CAniImageBox::Type() == dwType)
 			return TRUE;
@@ -1499,7 +1526,7 @@ namespace UI
 		return FALSE;
 	}
 
-	CAniImageBox::CAniImageBox(PyObject* ppyObject)
+	CAniImageBox::CAniImageBox(ScriptObject* ppyObject)
 		: CWindow(ppyObject),
 		  m_bycurDelay(0),
 		  m_byDelay(4),
@@ -1620,14 +1647,14 @@ namespace UI
 
 	void CAniImageBox::OnEndFrame()
 	{
-		PyCallClassMemberFunc(m_poHandler, "OnEndFrame", BuildEmptyTuple());
+		Script_CallMethod(m_poHandler, "OnEndFrame", BuildEmptyTuple());
 	}
 
 	///////////////////////////////////////////////////////////////////////////////////////////////
 	///////////////////////////////////////////////////////////////////////////////////////////////
 	///////////////////////////////////////////////////////////////////////////////////////////////
 
-	CButton::CButton(PyObject* ppyObject)
+	CButton::CButton(ScriptObject* ppyObject)
 		: CWindow(ppyObject),
 		  m_bEnable(TRUE),
 		  m_isPressed(FALSE),
@@ -1640,7 +1667,7 @@ namespace UI
 	{
 	}
 
-	BOOL CButton::SetUpVisual(const char* c_szFileName)
+	int32_t CButton::SetUpVisual(const char* c_szFileName)
 	{
 		CResource* pResource = CResourceManager::Instance().GetResourcePointer(c_szFileName);
 		if (!pResource->IsType(CGraphicImage::Type()))
@@ -1657,7 +1684,7 @@ namespace UI
 
 		return TRUE;
 	}
-	BOOL CButton::SetOverVisual(const char* c_szFileName)
+	int32_t CButton::SetOverVisual(const char* c_szFileName)
 	{
 		CResource* pResource = CResourceManager::Instance().GetResourcePointer(c_szFileName);
 		if (!pResource->IsType(CGraphicImage::Type()))
@@ -1671,7 +1698,7 @@ namespace UI
 
 		return TRUE;
 	}
-	BOOL CButton::SetDownVisual(const char* c_szFileName)
+	int32_t CButton::SetDownVisual(const char* c_szFileName)
 	{
 		CResource* pResource = CResourceManager::Instance().GetResourcePointer(c_szFileName);
 		if (!pResource->IsType(CGraphicImage::Type()))
@@ -1685,7 +1712,7 @@ namespace UI
 
 		return TRUE;
 	}
-	BOOL CButton::SetDisableVisual(const char* c_szFileName)
+	int32_t CButton::SetDisableVisual(const char* c_szFileName)
 	{
 		CResource* pResource = CResourceManager::Instance().GetResourcePointer(c_szFileName);
 		if (!pResource->IsType(CGraphicImage::Type()))
@@ -1731,7 +1758,7 @@ namespace UI
 			SetCurrentVisual(&m_disableVisual);
 	}
 
-	BOOL CButton::IsDisable()
+	int32_t CButton::IsDisable()
 	{
 		return m_bEnable;
 	}
@@ -1748,7 +1775,7 @@ namespace UI
 		else
 			SetCurrentVisual(&m_upVisual);
 
-		PyCallClassMemberFunc(m_poHandler, "CallEvent", BuildEmptyTuple());
+		Script_CallMethod(m_poHandler, "CallEvent", BuildEmptyTuple());
 	}
 	void CButton::Over()
 	{
@@ -1758,7 +1785,7 @@ namespace UI
 	{
 		m_isPressed = TRUE;
 		SetCurrentVisual(&m_downVisual);
-		PyCallClassMemberFunc(m_poHandler, "DownEvent", BuildEmptyTuple());
+		Script_CallMethod(m_poHandler, "DownEvent", BuildEmptyTuple());
 	}
 
 	void CButton::OnUpdate()
@@ -1781,7 +1808,7 @@ namespace UI
 			m_pcurVisual->Render();
 		}
 
-		PyCallClassMemberFunc(m_poHandler, "OnRender", BuildEmptyTuple());
+		Script_CallMethod(m_poHandler, "OnRender", BuildEmptyTuple());
 	}
 	void CButton::OnChangePosition()
 	{
@@ -1789,7 +1816,7 @@ namespace UI
 			m_pcurVisual->SetPosition(m_rect.left, m_rect.top);
 	}
 
-	BOOL CButton::OnMouseLeftButtonDown()
+	int32_t CButton::OnMouseLeftButtonDown()
 	{
 		if (!IsEnable())
 			return TRUE;
@@ -1799,7 +1826,7 @@ namespace UI
 
 		return TRUE;
 	}
-	BOOL CButton::OnMouseLeftButtonDoubleClick()
+	int32_t CButton::OnMouseLeftButtonDoubleClick()
 	{
 		if (!IsEnable())
 			return TRUE;
@@ -1808,7 +1835,7 @@ namespace UI
 
 		return TRUE;
 	}
-	BOOL CButton::OnMouseLeftButtonUp()
+	int32_t CButton::OnMouseLeftButtonUp()
 	{
 		if (!IsEnable())
 			return TRUE;
@@ -1826,7 +1853,7 @@ namespace UI
 			return;
 
 		Over();
-		PyCallClassMemberFunc(m_poHandler, "ShowToolTip", BuildEmptyTuple());
+		Script_CallMethod(m_poHandler, "ShowToolTip", BuildEmptyTuple());
 	}
 	void CButton::OnMouseOverOut()
 	{
@@ -1834,7 +1861,7 @@ namespace UI
 			return;
 
 		SetUp();
-		PyCallClassMemberFunc(m_poHandler, "HideToolTip", BuildEmptyTuple());
+		Script_CallMethod(m_poHandler, "HideToolTip", BuildEmptyTuple());
 	}
 
 	void CButton::SetCurrentVisual(CGraphicImageInstance* pVisual)
@@ -1843,12 +1870,12 @@ namespace UI
 		m_pcurVisual->SetPosition(m_rect.left, m_rect.top);
 	}
 
-	BOOL CButton::IsEnable()
+	int32_t CButton::IsEnable()
 	{
 		return m_bEnable;
 	}
 
-	BOOL CButton::IsPressed()
+	int32_t CButton::IsPressed()
 	{
 		return m_isPressed;
 	}
@@ -1857,14 +1884,14 @@ namespace UI
 	///////////////////////////////////////////////////////////////////////////////////////////////
 	///////////////////////////////////////////////////////////////////////////////////////////////
 
-	CRadioButton::CRadioButton(PyObject* ppyObject) : CButton(ppyObject)
+	CRadioButton::CRadioButton(ScriptObject* ppyObject) : CButton(ppyObject)
 	{
 	}
 	CRadioButton::~CRadioButton()
 	{
 	}
 
-	BOOL CRadioButton::OnMouseLeftButtonDown()
+	int32_t CRadioButton::OnMouseLeftButtonDown()
 	{
 		if (!IsEnable())
 			return TRUE;
@@ -1872,12 +1899,12 @@ namespace UI
 		if (!m_isPressed)
 		{
 			Down();
-			PyCallClassMemberFunc(m_poHandler, "CallEvent", BuildEmptyTuple());
+			Script_CallMethod(m_poHandler, "CallEvent", BuildEmptyTuple());
 		}
 
 		return TRUE;
 	}
-	BOOL CRadioButton::OnMouseLeftButtonUp()
+	int32_t CRadioButton::OnMouseLeftButtonUp()
 	{
 		return TRUE;
 	}
@@ -1891,7 +1918,7 @@ namespace UI
 			SetCurrentVisual(&m_overVisual);
 		}
 
-		PyCallClassMemberFunc(m_poHandler, "ShowToolTip", BuildEmptyTuple());
+		Script_CallMethod(m_poHandler, "ShowToolTip", BuildEmptyTuple());
 	}
 	void CRadioButton::OnMouseOverOut()
 	{
@@ -1903,21 +1930,21 @@ namespace UI
 			SetCurrentVisual(&m_upVisual);
 		}
 
-		PyCallClassMemberFunc(m_poHandler, "HideToolTip", BuildEmptyTuple());
+		Script_CallMethod(m_poHandler, "HideToolTip", BuildEmptyTuple());
 	}
 
 	///////////////////////////////////////////////////////////////////////////////////////////////
 	///////////////////////////////////////////////////////////////////////////////////////////////
 	///////////////////////////////////////////////////////////////////////////////////////////////
 
-	CToggleButton::CToggleButton(PyObject* ppyObject) : CButton(ppyObject)
+	CToggleButton::CToggleButton(ScriptObject* ppyObject) : CButton(ppyObject)
 	{
 	}
 	CToggleButton::~CToggleButton()
 	{
 	}
 
-	BOOL CToggleButton::OnMouseLeftButtonDown()
+	int32_t CToggleButton::OnMouseLeftButtonDown()
 	{
 		if (!IsEnable())
 			return TRUE;
@@ -1929,17 +1956,17 @@ namespace UI
 				SetCurrentVisual(&m_overVisual);
 			else
 				SetCurrentVisual(&m_upVisual);
-			PyCallClassMemberFunc(m_poHandler, "OnToggleUp", BuildEmptyTuple());
+			Script_CallMethod(m_poHandler, "OnToggleUp", BuildEmptyTuple());
 		}
 		else
 		{
 			Down();
-			PyCallClassMemberFunc(m_poHandler, "OnToggleDown", BuildEmptyTuple());
+			Script_CallMethod(m_poHandler, "OnToggleDown", BuildEmptyTuple());
 		}
 
 		return TRUE;
 	}
-	BOOL CToggleButton::OnMouseLeftButtonUp()
+	int32_t CToggleButton::OnMouseLeftButtonUp()
 	{
 		return TRUE;
 	}
@@ -1954,7 +1981,7 @@ namespace UI
 			SetCurrentVisual(&m_overVisual);
 		}
 
-		PyCallClassMemberFunc(m_poHandler, "ShowToolTip", BuildEmptyTuple());
+		Script_CallMethod(m_poHandler, "ShowToolTip", BuildEmptyTuple());
 	}
 	void CToggleButton::OnMouseOverOut()
 	{
@@ -1966,14 +1993,14 @@ namespace UI
 			SetCurrentVisual(&m_upVisual);
 		}
 
-		PyCallClassMemberFunc(m_poHandler, "HideToolTip", BuildEmptyTuple());
+		Script_CallMethod(m_poHandler, "HideToolTip", BuildEmptyTuple());
 	}
 
 	///////////////////////////////////////////////////////////////////////////////////////////////
 	///////////////////////////////////////////////////////////////////////////////////////////////
 	///////////////////////////////////////////////////////////////////////////////////////////////
 
-	CDragButton::CDragButton(PyObject* ppyObject) : CButton(ppyObject)
+	CDragButton::CDragButton(ScriptObject* ppyObject) : CButton(ppyObject)
 	{
 		CWindow::RemoveFlag(CWindow::FLAG_NOT_CAPTURE);
 		m_restrictArea.left = 0;
@@ -2019,7 +2046,7 @@ namespace UI
 			m_pcurVisual->SetPosition(m_rect.left, m_rect.top);
 
 		if (IsPressed())
-			PyCallClassMemberFunc(m_poHandler, "OnMove", BuildEmptyTuple());
+			Script_CallMethod(m_poHandler, "OnMove", BuildEmptyTuple());
 	}
 
 	void CDragButton::OnMouseOverIn()
@@ -2029,7 +2056,7 @@ namespace UI
 			return;
 
 		CButton::OnMouseOverIn();
-		PyCallClassMemberFunc(m_poHandler, "OnMouseOverIn", BuildEmptyTuple());
+		Script_CallMethod(m_poHandler, "OnMouseOverIn", BuildEmptyTuple());
 	}
 
 	void CDragButton::OnMouseOverOut()
@@ -2038,6 +2065,6 @@ namespace UI
 			return;
 
 		CButton::OnMouseOverIn();
-		PyCallClassMemberFunc(m_poHandler, "OnMouseOverOut", BuildEmptyTuple());
+		Script_CallMethod(m_poHandler, "OnMouseOverOut", BuildEmptyTuple());
 	}
 };

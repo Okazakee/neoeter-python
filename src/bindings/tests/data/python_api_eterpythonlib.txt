@@ -96,8 +96,12 @@ module	grpText
 module	grpThing
   Delete	callable
   Generate	callable
+  GetLocalTime	callable
+  RegisterMotion	callable
   Render	callable
   SetFileName	callable
+  SetLocalTime	callable
+  SetMotion	callable
   SetPosition	callable
   SetRotation	callable
   SetScale	callable

@@ -1,5 +1,7 @@
 cmake_minimum_required(VERSION 3.20)
-project(NeoeterPython VERSION 0.1.7 LANGUAGES C CXX)
+project(NeoeterPython VERSION 0.1.8 LANGUAGES C CXX)
+
+set(CMAKE_EXPORT_COMPILE_COMMANDS ON)
 
 # Python 2.7 host + bindings. One header root, one directory per package.
 
@@ -21,6 +23,14 @@ if(NEOETER_PYTHON_STANDALONE)
     set(BUILD_TESTING OFF CACHE BOOL "" FORCE)
     FetchContent_MakeAvailable(neoeter)
     set(BUILD_TESTING ${BUILD_TESTING_SAVED} CACHE BOOL "" FORCE)
+endif()
+
+# The packages gate their test directories on BUILD_TESTS, which only this
+# top-level project defines.
+if(CMAKE_SOURCE_DIR STREQUAL CMAKE_CURRENT_SOURCE_DIR)
+    option(BUILD_TESTING "Build neoeter-python tests" ON)
+    set(BUILD_TESTS ${BUILD_TESTING})
+    enable_testing()
 endif()
 
 foreach(_package IN ITEMS host bindings)

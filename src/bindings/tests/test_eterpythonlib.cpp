@@ -1,9 +1,14 @@
+#include <Neoeter/Python/Host/StdAfx.h>
 #include <Neoeter/Python/Bindings/StdAfx.h>
 #include <Neoeter/Python/Bindings/PythonWindow.h>
+#include <Neoeter/Python/Bindings/TestroomMode.h>
 #include <Neoeter/Python/Host/PythonLauncher.h>
 #include <Neoeter/Python/Host/PythonUtils.h>
+#include <Neoeter/Model/Grn/ThingInstance.h>
+#include <Neoeter/Render/GrpObjectInstance.h>
 #include <cassert>
 #include <cmath>
+#include <cstdint>
 #include <cstdio>
 #include <cstring>
 #include <string>
@@ -204,10 +209,102 @@ namespace
 		PyObject* pyColor = PyDict_GetItemString(dict, "color_val");
 		assert(pyColor != nullptr);
 
-		DWORD expectedColor = CPythonGraphic::Instance().GenerateColor(1.0f, 0.5f, 0.25f, 1.0f);
-		assert(static_cast<DWORD>(PyLong_AsUnsignedLong(pyColor)) == expectedColor);
+		uint32_t expectedColor = CPythonGraphic::Instance().GenerateColor(1.0f, 0.5f, 0.25f, 1.0f);
+		assert(static_cast<uint32_t>(PyLong_AsUnsignedLong(pyColor)) == expectedColor);
 
 		std::printf("[PASS] test_grp_module\n");
+	}
+
+	void test_grpthing_transform_commit()
+	{
+		// E07: grpThing.SetPosition/SetRotation must commit the transform into
+		// the object's world matrix.  The engine only rebuilds it in
+		// CGraphicObjectInstance::Transform(), which the game calls from
+		// CActorInstance::INSTANCEBASE_Transform(); a script has no such call,
+		// so the binding has to do it or the deformed model keeps rendering at
+		// the model origin.
+		CPythonLauncher& launcher = CPythonLauncher::Instance();
+
+		CGraphicThingInstance* pInstance = new CGraphicThingInstance();
+		const int64_t handle = static_cast<int64_t>(reinterpret_cast<intptr_t>(pInstance));
+
+		char snippet[512];
+		std::snprintf(snippet, sizeof(snippet),
+			"import grpThing\n"
+			"grpThing.SetPosition(%lld, 120.0, -45.0, 30.0)\n"
+			"grpThing.SetRotation(%lld, 90.0)\n"
+			"grpThing.SetPosition(%lld, 120.0, -45.0, 30.0)\n",
+			static_cast<long long>(handle), static_cast<long long>(handle),
+			static_cast<long long>(handle));
+		const bool runOk = launcher.RunLine(snippet);
+		assert(runOk);
+
+		const D3DXMATRIX& mat = pInstance->GetTransform();
+		assert(std::fabs(mat._41 - 120.0f) < 1e-3f);
+		assert(std::fabs(mat._42 + 45.0f) < 1e-3f);
+		assert(std::fabs(mat._43 - 30.0f) < 1e-3f);
+		// rotation 90 degrees about z: model +x maps to world +y (row-major)
+		assert(std::fabs(mat._11) < 1e-3f);
+		assert(std::fabs(mat._12 - 1.0f) < 1e-3f);
+		assert(std::fabs(mat._21 + 1.0f) < 1e-3f);
+		assert(std::fabs(mat._22) < 1e-3f);
+
+		delete pInstance;
+		std::printf("[PASS] test_grpthing_transform_commit\n");
+	}
+
+	void test_grpthing_getters()
+	{
+		// E07 D6: grpThing.GetPosition/GetRotation (testroom-only) must read
+		// the engine world matrix, not a value cached from the setter.  The
+		// second half moves the instance directly in C++ and commits it with
+		// Transform(): a script-visible getter that returned the last setter
+		// argument would keep reporting the old position.
+		CPythonLauncher& launcher = CPythonLauncher::Instance();
+
+		CGraphicThingInstance* pInstance = new CGraphicThingInstance();
+		const int64_t handle = static_cast<int64_t>(reinterpret_cast<intptr_t>(pInstance));
+
+		char snippet[1024];
+		std::snprintf(snippet, sizeof(snippet),
+			"import grpThing\n"
+			"grpThing.SetPosition(%lld, 120.0, -45.0, 30.0)\n"
+			"grpThing.SetRotation(%lld, 30.0)\n"
+			"set_pos = grpThing.GetPosition(%lld)\n"
+			"set_rot = grpThing.GetRotation(%lld)\n",
+			static_cast<long long>(handle), static_cast<long long>(handle),
+			static_cast<long long>(handle), static_cast<long long>(handle));
+		assert(launcher.RunLine(snippet));
+
+		PyObject* mainDict = PyModule_GetDict(PyImport_AddModule("__main__"));
+		PyObject* pyPos = PyDict_GetItemString(mainDict, "set_pos");
+		PyObject* pyRot = PyDict_GetItemString(mainDict, "set_rot");
+		assert(pyPos != NULL && PyTuple_Size(pyPos) == 3);
+		assert(std::fabs(static_cast<float>(PyFloat_AsDouble(PyTuple_GetItem(pyPos, 0))) - 120.0f) < 1e-3f);
+		assert(std::fabs(static_cast<float>(PyFloat_AsDouble(PyTuple_GetItem(pyPos, 1))) + 45.0f) < 1e-3f);
+		assert(std::fabs(static_cast<float>(PyFloat_AsDouble(PyTuple_GetItem(pyPos, 2))) - 30.0f) < 1e-3f);
+		assert(std::fabs(static_cast<float>(PyFloat_AsDouble(pyRot)) - 30.0f) < 1e-3f);
+
+		// engine-side change, committed outside the script setters
+		pInstance->SetPosition(50.0f, 60.0f, 70.0f);
+		pInstance->SetRotation(-90.0f);
+		pInstance->Transform();
+		std::snprintf(snippet, sizeof(snippet),
+			"import grpThing\n"
+			"engine_pos = grpThing.GetPosition(%lld)\n"
+			"engine_rot = grpThing.GetRotation(%lld)\n",
+			static_cast<long long>(handle), static_cast<long long>(handle));
+		assert(launcher.RunLine(snippet));
+		PyObject* pyEnginePos = PyDict_GetItemString(mainDict, "engine_pos");
+		PyObject* pyEngineRot = PyDict_GetItemString(mainDict, "engine_rot");
+		assert(pyEnginePos != NULL && PyTuple_Size(pyEnginePos) == 3);
+		assert(std::fabs(static_cast<float>(PyFloat_AsDouble(PyTuple_GetItem(pyEnginePos, 0))) - 50.0f) < 1e-3f);
+		assert(std::fabs(static_cast<float>(PyFloat_AsDouble(PyTuple_GetItem(pyEnginePos, 1))) - 60.0f) < 1e-3f);
+		assert(std::fabs(static_cast<float>(PyFloat_AsDouble(PyTuple_GetItem(pyEnginePos, 2))) - 70.0f) < 1e-3f);
+		assert(std::fabs(static_cast<float>(PyFloat_AsDouble(pyEngineRot)) + 90.0f) < 1e-3f);
+
+		delete pInstance;
+		std::printf("[PASS] test_grpthing_getters\n");
 	}
 
 } // namespace
@@ -221,6 +318,11 @@ int main()
 	bool created = launcher.Create("test.eterpython");
 	assert(created);
 
+	// E07: this behavioural suite runs with the testroom mode frozen on so the
+	// gated entry points (wndMgr.Run*, grpThing.GetPosition/GetRotation) exist;
+	// the two API-surface snapshots pin the normal and the testroom tables.
+	TestroomMode_Initialize(true);
+
 	initwndMgr();
 	initgrp();
 	initgrpImage();
@@ -232,6 +334,8 @@ int main()
 	test_wndmgr_controls();
 	test_window_event_routing();
 	test_grp_module();
+	test_grpthing_transform_commit();
+	test_grpthing_getters();
 
 	std::printf("All EterPythonLib tests passed successfully!\n");
 	return 0;

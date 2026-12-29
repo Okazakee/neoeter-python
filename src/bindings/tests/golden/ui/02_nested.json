@@ -1,0 +1,11 @@
+{"windows":[
+  {"type":"CLayer","name":"GAME","x":0,"y":0,"width":0,"height":0,"show":true,"flags":0,"hAlign":0,"vAlign":0,"parent":"root","children":1},
+    {"type":"CWindow","name":"Frame","x":10,"y":20,"width":400,"height":300,"show":true,"flags":0,"hAlign":0,"vAlign":0,"parent":"GAME","children":3},
+      {"type":"CWindow","name":"Header","x":8,"y":8,"width":384,"height":32,"show":true,"flags":0,"hAlign":0,"vAlign":0,"parent":"Frame","children":0},
+      {"type":"CWindow","name":"Body","x":8,"y":48,"width":384,"height":200,"show":true,"flags":0,"hAlign":0,"vAlign":0,"parent":"Frame","children":0},
+      {"type":"CWindow","name":"Footer","x":8,"y":256,"width":384,"height":32,"show":false,"flags":0,"hAlign":0,"vAlign":0,"parent":"Frame","children":0},
+  {"type":"CLayer","name":"UI_BOTTOM","x":0,"y":0,"width":0,"height":0,"show":true,"flags":0,"hAlign":0,"vAlign":0,"parent":"root","children":0},
+  {"type":"CLayer","name":"UI","x":0,"y":0,"width":0,"height":0,"show":true,"flags":0,"hAlign":0,"vAlign":0,"parent":"root","children":0},
+  {"type":"CLayer","name":"TOP_MOST","x":0,"y":0,"width":0,"height":0,"show":true,"flags":0,"hAlign":0,"vAlign":0,"parent":"root","children":0},
+  {"type":"CLayer","name":"CURTAIN","x":0,"y":0,"width":0,"height":0,"show":true,"flags":0,"hAlign":0,"vAlign":0,"parent":"root","children":0}
+]}

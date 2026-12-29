@@ -1,0 +1,12 @@
+{"windows":[
+  {"type":"CLayer","name":"GAME","x":0,"y":0,"width":0,"height":0,"show":true,"flags":0,"hAlign":0,"vAlign":0,"parent":"root","children":1},
+    {"type":"CWindow","name":"ControlsPanel","x":24,"y":16,"width":360,"height":220,"show":true,"flags":0,"hAlign":0,"vAlign":0,"parent":"GAME","children":4},
+      {"type":"CTextLine","name":"Title","x":12,"y":10,"width":200,"height":24,"show":true,"flags":0,"hAlign":0,"vAlign":0,"parent":"ControlsPanel","children":0,"text":"Controls"},
+      {"type":"CNumberLine","name":"Gold","x":12,"y":40,"width":120,"height":20,"show":true,"flags":0,"hAlign":0,"vAlign":0,"parent":"ControlsPanel","children":0,"number":"1234567"},
+      {"type":"CButton","name":"Confirm","x":12,"y":72,"width":90,"height":28,"show":true,"flags":128,"hAlign":0,"vAlign":0,"parent":"ControlsPanel","children":0},
+      {"type":"CImageBox","name":"Icon","x":12,"y":112,"width":48,"height":48,"show":true,"flags":0,"hAlign":0,"vAlign":0,"parent":"ControlsPanel","children":0},
+  {"type":"CLayer","name":"UI_BOTTOM","x":0,"y":0,"width":0,"height":0,"show":true,"flags":0,"hAlign":0,"vAlign":0,"parent":"root","children":0},
+  {"type":"CLayer","name":"UI","x":0,"y":0,"width":0,"height":0,"show":true,"flags":0,"hAlign":0,"vAlign":0,"parent":"root","children":0},
+  {"type":"CLayer","name":"TOP_MOST","x":0,"y":0,"width":0,"height":0,"show":true,"flags":0,"hAlign":0,"vAlign":0,"parent":"root","children":0},
+  {"type":"CLayer","name":"CURTAIN","x":0,"y":0,"width":0,"height":0,"show":true,"flags":0,"hAlign":0,"vAlign":0,"parent":"root","children":0}
+]}

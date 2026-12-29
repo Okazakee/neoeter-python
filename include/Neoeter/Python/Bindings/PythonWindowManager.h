@@ -1,5 +1,10 @@
 #pragma once
 
+#include <Neoeter/Script/Script.h>
+#include <Neoeter/Platform/Base/Singleton.h>
+#include <map>
+#include <list>
+
 namespace UI
 {
 	class CWindow;
@@ -27,16 +32,20 @@ namespace UI
 				ry = m_iVres;
 			}
 
-			void SetMouseHandler(PyObject* poMouseHandler);
+			void SetMouseHandler(ScriptObject* poMouseHandler);
 			long GetScreenWidth() { return m_lWidth; }
 			long GetScreenHeight() { return m_lHeight; }
 			void GetMousePosition(long& rx, long& ry);
-			BOOL IsDragging();
+			int32_t IsDragging();
 
 			CWindow* GetLockWindow() { return m_pLockWindow; }
 			CWindow* GetPointWindow() { return m_pPointWindow; }
 			bool IsFocus() { return (m_pActiveWindow || m_pLockWindow); }
 			bool IsFocusWindow(CWindow* pWindow) { return pWindow == m_pActiveWindow; }
+
+			// Read-only access for the UI regression harness.
+			const TWindowContainer& GetLayerWindowList() const { return m_LayerWindowList; }
+			CWindow* GetRootWindow() const { return m_pRootWindow; }
 
 			void SetParent(CWindow* pWindow, CWindow* pParentWindow);
 			void SetPickAlways(CWindow* pWindow);
@@ -62,38 +71,38 @@ namespace UI
 				WT_NUMLINE,
 			};
 
-			CWindow* RegisterWindow(PyObject* po, const char* c_szLayer);
-			CWindow* RegisterTypeWindow(PyObject* po, DWORD dwWndType, const char* c_szLayer);
+			CWindow* RegisterWindow(ScriptObject* po, const char* c_szLayer);
+			CWindow* RegisterTypeWindow(ScriptObject* po, uint32_t dwWndType, const char* c_szLayer);
 
-			CWindow* RegisterSlotWindow(PyObject* po, const char* c_szLayer);
-			CWindow* RegisterGridSlotWindow(PyObject* po, const char* c_szLayer);
-			CWindow* RegisterTextLine(PyObject* po, const char* c_szLayer);
-			CWindow* RegisterMarkBox(PyObject* po, const char* c_szLayer);
-			CWindow* RegisterImageBox(PyObject* po, const char* c_szLayer);
-			CWindow* RegisterExpandedImageBox(PyObject* po, const char* c_szLayer);
-			CWindow* RegisterAniImageBox(PyObject* po, const char* c_szLayer);
-			CWindow* RegisterButton(PyObject* po, const char* c_szLayer);
-			CWindow* RegisterRadioButton(PyObject* po, const char* c_szLayer);
-			CWindow* RegisterToggleButton(PyObject* po, const char* c_szLayer);
-			CWindow* RegisterDragButton(PyObject* po, const char* c_szLayer);
-			CWindow* RegisterBox(PyObject* po, const char* c_szLayer);
-			CWindow* RegisterBar(PyObject* po, const char* c_szLayer);
-			CWindow* RegisterLine(PyObject* po, const char* c_szLayer);
-			CWindow* RegisterBar3D(PyObject* po, const char* c_szLayer);
-			CWindow* RegisterNumberLine(PyObject* po, const char* c_szLayer);
+			CWindow* RegisterSlotWindow(ScriptObject* po, const char* c_szLayer);
+			CWindow* RegisterGridSlotWindow(ScriptObject* po, const char* c_szLayer);
+			CWindow* RegisterTextLine(ScriptObject* po, const char* c_szLayer);
+			CWindow* RegisterMarkBox(ScriptObject* po, const char* c_szLayer);
+			CWindow* RegisterImageBox(ScriptObject* po, const char* c_szLayer);
+			CWindow* RegisterExpandedImageBox(ScriptObject* po, const char* c_szLayer);
+			CWindow* RegisterAniImageBox(ScriptObject* po, const char* c_szLayer);
+			CWindow* RegisterButton(ScriptObject* po, const char* c_szLayer);
+			CWindow* RegisterRadioButton(ScriptObject* po, const char* c_szLayer);
+			CWindow* RegisterToggleButton(ScriptObject* po, const char* c_szLayer);
+			CWindow* RegisterDragButton(ScriptObject* po, const char* c_szLayer);
+			CWindow* RegisterBox(ScriptObject* po, const char* c_szLayer);
+			CWindow* RegisterBar(ScriptObject* po, const char* c_szLayer);
+			CWindow* RegisterLine(ScriptObject* po, const char* c_szLayer);
+			CWindow* RegisterBar3D(ScriptObject* po, const char* c_szLayer);
+			CWindow* RegisterNumberLine(ScriptObject* po, const char* c_szLayer);
 
 			void DestroyWindow(CWindow* pWin);
 			void NotifyDestroyWindow(CWindow* pWindow);
 
 			// Attaching Icon
-			BOOL IsAttaching();
-			DWORD GetAttachingType();
-			DWORD GetAttachingIndex();
-			DWORD GetAttachingSlotNumber();
-			void GetAttachingIconSize(BYTE* pbyWidth, BYTE* pbyHeight);
-			void AttachIcon(DWORD dwType, DWORD dwIndex, DWORD dwSlotNumber, BYTE byWidth, BYTE byHeight);
+			int32_t IsAttaching();
+			uint32_t GetAttachingType();
+			uint32_t GetAttachingIndex();
+			uint32_t GetAttachingSlotNumber();
+			void GetAttachingIconSize(uint8_t* pbyWidth, uint8_t* pbyHeight);
+			void AttachIcon(uint32_t dwType, uint32_t dwIndex, uint32_t dwSlotNumber, uint8_t byWidth, uint8_t byHeight);
 			void DeattachIcon();
-			void SetAttachingFlag(BOOL bFlag);
+			void SetAttachingFlag(int32_t bFlag);
 			// Attaching Icon
 
 			void OnceIgnoreMouseLeftButtonUpEvent();
@@ -132,6 +141,7 @@ namespace UI
 
 			void RunKeyDown(int vkey);
 			void RunKeyUp(int vkey);
+			void RunFocusLost();
 			void RunPressEscapeKey();
 			void RunPressExitKey();
 
@@ -139,7 +149,7 @@ namespace UI
 			void SetMousePosition(long x, long y);
 			CWindow* __PickWindow(long x, long y);
 
-			CWindow* __NewWindow(PyObject* po, DWORD dwWndType);
+			CWindow* __NewWindow(ScriptObject* po, uint32_t dwWndType);
 			void __ClearReserveDeleteWindowList();
 
 		private:
@@ -153,17 +163,17 @@ namespace UI
 			long m_lDragX, m_lDragY;
 			long m_lPickedX, m_lPickedY;
 
-			BOOL m_bOnceIgnoreMouseLeftButtonUpEventFlag;
+			int32_t m_bOnceIgnoreMouseLeftButtonUpEventFlag;
 			int m_iIgnoreEndTime;
 
 			// Attaching Icon
-			PyObject* m_poMouseHandler;
-			BOOL m_bAttachingFlag;
-			DWORD m_dwAttachingType;
-			DWORD m_dwAttachingIndex;
-			DWORD m_dwAttachingSlotNumber;
-			BYTE m_byAttachingIconWidth;
-			BYTE m_byAttachingIconHeight;
+			ScriptObject* m_poMouseHandler;
+			int32_t m_bAttachingFlag;
+			uint32_t m_dwAttachingType;
+			uint32_t m_dwAttachingIndex;
+			uint32_t m_dwAttachingSlotNumber;
+			uint8_t m_byAttachingIconWidth;
+			uint8_t m_byAttachingIconHeight;
 			// Attaching Icon
 
 			CWindow* m_pActiveWindow;
@@ -183,5 +193,5 @@ namespace UI
 			TLayerContainer m_LayerWindowMap;
 	};
 
-	PyObject* BuildEmptyTuple();
+	ScriptObject* BuildEmptyTuple();
 };
