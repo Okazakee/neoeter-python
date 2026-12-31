@@ -112,7 +112,7 @@ ScriptObject* grpSetThingPosition(ScriptObject* poSelf, ScriptObject* poArgs)
 		return Script_BuildException();
 
 	pThingInstance->SetPosition(x, y, z);
-	// E07: the script is the caller here, so it cannot commit the transform the
+	// The script is the caller here, so it cannot commit the transform the
 	// way CActorInstance::INSTANCEBASE_Transform does.  Transform() rebuilds the
 	// world matrix from the rotation + position and is otherwise only called by
 	// effects, so without it SetPosition/SetRotation never reached the deformed
@@ -132,7 +132,7 @@ ScriptObject* grpSetThingRotation(ScriptObject* poSelf, ScriptObject* poArgs)
 		return Script_BuildException();
 
 	pThingInstance->SetRotation(fDegree);
-	// E07: commit the rotation into the world matrix (see grpSetThingPosition).
+	// Commit the rotation into the world matrix (see grpSetThingPosition).
 	pThingInstance->Transform();
 	return Script_BuildNone();
 }
@@ -246,7 +246,7 @@ ScriptObject* grpThingGetLocalTime(ScriptObject* poSelf, ScriptObject* poArgs)
 	return Script_BuildValue("f", pThingInstance->GetLocalTime());
 }
 
-// E07 D6: testroom-only observation of the actor transform.  Both getters read
+// Testroom-only observation of the actor transform.  Both getters read
 // the ACTUAL engine world matrix (what CGraphicObjectInstance::Transform()
 // committed and what the deformed model renders with), never a value cached
 // from the setter call, so the scene can verify the submitted transform.
@@ -299,7 +299,7 @@ void initgrpThing()
 			{NULL, NULL, 0, NULL},
 		};
 
-	// E07 gating: the actor observation getters exist only in testroom mode
+	// Gating: the actor observation getters exist only in testroom mode
 	// (the mode was frozen through TestroomMode_Initialize before any module
 	// registration); standalone registration defaults to off.
 	static ScriptMethodDef s_testroomMethods[] =

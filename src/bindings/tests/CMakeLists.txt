@@ -49,7 +49,7 @@ add_test(NAME test_python_eterpythonlib_api
     COMMAND test_python_eterpythonlib_api
         ${CMAKE_CURRENT_SOURCE_DIR}/data/python_api_eterpythonlib.txt
 )
-# E07 gating: the same pinning in testroom mode (fresh process, mode frozen by
+# Gating: the same pinning in testroom mode (fresh process, mode frozen by
 # the initializer), where the gated wndMgr.Run* entry points exist.
 add_test(NAME test_python_eterpythonlib_api_testroom
     COMMAND test_python_eterpythonlib_api

@@ -765,7 +765,7 @@ namespace UI
 
 	int32_t CWindow::OnFocusLost()
 	{
-		// E07 D1: OS focus-loss notification. Optional handler like every other
+		// Gated focus-loss notification: optional handler like every other
 		// window callback: a window without OnFocusLost is not an error, and a
 		// handler returning None is treated as handled (notification only).
 		bool bHandled = false;

@@ -217,7 +217,7 @@ namespace
 
 	void test_grpthing_transform_commit()
 	{
-		// E07: grpThing.SetPosition/SetRotation must commit the transform into
+		// grpThing.SetPosition/SetRotation must commit the transform into
 		// the object's world matrix.  The engine only rebuilds it in
 		// CGraphicObjectInstance::Transform(), which the game calls from
 		// CActorInstance::INSTANCEBASE_Transform(); a script has no such call,
@@ -255,7 +255,7 @@ namespace
 
 	void test_grpthing_getters()
 	{
-		// E07 D6: grpThing.GetPosition/GetRotation (testroom-only) must read
+		// grpThing.GetPosition/GetRotation (testroom-only) must read
 		// the engine world matrix, not a value cached from the setter.  The
 		// second half moves the instance directly in C++ and commits it with
 		// Transform(): a script-visible getter that returned the last setter
@@ -318,7 +318,7 @@ int main()
 	bool created = launcher.Create("test.eterpython");
 	assert(created);
 
-	// E07: this behavioural suite runs with the testroom mode frozen on so the
+	// This behavioural suite runs with the testroom mode frozen on so the
 	// gated entry points (wndMgr.Run*, grpThing.GetPosition/GetRotation) exist;
 	// the two API-surface snapshots pin the normal and the testroom tables.
 	TestroomMode_Initialize(true);

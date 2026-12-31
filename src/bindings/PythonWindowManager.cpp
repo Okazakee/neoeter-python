@@ -1225,7 +1225,7 @@ namespace UI
 
 	void CWindowManager::RunFocusLost()
 	{
-		// E07 D1: OS focus loss. SDL synthesises no mouse button-up, so a
+		// Gated focus-loss notification: SDL synthesises no mouse button-up, so a
 		// script-held drag would stay stuck; deliver the notification down the
 		// same window-callback dispatch as the key events (OnFocusLost).
 		if (m_pLockWindow)

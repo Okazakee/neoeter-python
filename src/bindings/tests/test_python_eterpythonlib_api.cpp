@@ -33,7 +33,7 @@ int main(int argc, char** argv)
 					"CPythonLauncher::Create failed");
 	TEST_PASS("interpreter booted (Py_NoSiteFlag=1, no display)");
 
-	// E07 gating: the mode is frozen by its single initializer before any
+	// Gating: the mode is frozen by its single initializer before any
 	// module registration; standalone registration defaults to OFF.
 	if (testroom)
 	{
@@ -75,7 +75,7 @@ int main(int argc, char** argv)
 	TEST_PASS(testroom ? "wndMgr.Run* present in testroom mode"
 					   : "wndMgr.Run* absent in normal mode");
 
-	// E07 D6: the actor observation getters are gated the same way (only in
+	// The actor observation getters are gated the same way (only in
 	// testroom mode; they read the engine world matrix).
 	const char* gatedThing[] = {"GetPosition", "GetRotation"};
 	PyObject* grpThing = PyImport_ImportModule("grpThing");
@@ -94,7 +94,7 @@ int main(int argc, char** argv)
 
 	if (testroom)
 	{
-		// E07 D1: the gated RunFocusLost dispatch reaches the window script
+		// The gated RunFocusLost dispatch reaches the window script
 		// callback through the same window-callback idiom as OnKeyUp.
 		const bool runOk = launcher.RunLine(
 			"import wndMgr\n"

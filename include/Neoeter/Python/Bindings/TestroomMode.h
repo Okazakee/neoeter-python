@@ -1,6 +1,6 @@
 #pragma once
 
-// E07 gating: testroom-only script entry points (wndMgr.Run* dispatch) are
+// Gating: testroom-only script entry points (wndMgr.Run* dispatch) are
 // registered only when the mode was frozen ON at native startup.
 //
 // The native host reads its configuration once and passes the value here

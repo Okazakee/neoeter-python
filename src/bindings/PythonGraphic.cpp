@@ -86,8 +86,8 @@ void CPythonGraphic::SetOmniLight()
 	// Set up a material.  Zero-initialised: SetOmniLight only fills
 	// Ambient/Diffuse/Emissive (and not Specular/Power on the material nor
 	// Specular on the light), and those members reach the GL/D3D state
-	// every frame (E07-RF2: a NaN from the stack turned the lit green
-	// channel of the 3C actor into NaN).
+	// every frame (a NaN from the stack turned the lit green channel of
+	// the scripted actor into NaN).
 	D3DMATERIAL9 Material;
 	std::memset(&Material, 0, sizeof(Material));
 	Material.Ambient = D3DXCOLOR(0.3f, 0.3f, 0.3f, 1.0f);

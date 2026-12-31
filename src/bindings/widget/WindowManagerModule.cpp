@@ -126,7 +126,7 @@ ScriptObject* wndMgrSetScreenSize(ScriptObject* poSelf, ScriptObject* poArgs)
 	return Script_BuildNone();
 }
 
-// E07 D1: focus-loss notification through the same gated dispatch: the client
+// Gated focus-loss notification through the same dispatch: the client
 // calls this on OS focus loss so a script-held drag/state is released.
 ScriptObject* wndMgrRunFocusLost(ScriptObject* poSelf, ScriptObject* poArgs)
 {
@@ -218,7 +218,7 @@ static ScriptMethodDef s_methods[] =
 		{NULL, NULL, 0, NULL},
 };
 
-// E07 gating: scripted input dispatch exists only in testroom mode (the mode
+// Gating: scripted input dispatch exists only in testroom mode (the mode
 // was frozen on through TestroomMode_Initialize before this registration).
 static ScriptMethodDef s_testroomMethods[] =
 	{
